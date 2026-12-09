@@ -472,6 +472,54 @@ const WebData = (() => {
     }
   }
 
+  // ---------- Gestión: inventario, órdenes de compra y de producción (Sheet APARTE, gestionFileId) ----------
+  // Misma lógica que escritorio (src/shared/gestion-io.js + núcleos de src/shared/gestion/); aquí solo
+  // cambia el acceso a Sheets.
+  let demoGestionIo = null;
+  async function gestionIo(fileId, demoMode) {
+    if (demoMode) {
+      if (!demoGestionIo) {
+        const d = await fetch('demo/gestion.json').then((r) => r.json());
+        const datos = {};
+        Object.entries(GestionIo.LISTAS).forEach(([k, tabla]) => { datos[tabla] = (d[k] || []).map((o) => Comun.aFila(o, AlmacenCore.TABLAS[tabla])); });
+        demoGestionIo = AlmacenCore.ioMemoria(datos);
+      }
+      return demoGestionIo;
+    }
+    if (!fileId) throw new Error('Falta configurar el fichero de Gestión (Ajustes).');
+    const token = await WebAuth.getAccessToken();
+    const id = encodeURIComponent(fileId);
+    return GestionIo.crearIo({
+      leerTodo: async (t) => {
+        try { return (await readTabs(fileId, [t], token))[t] || []; } catch (e) { if (e.status === 400) return []; throw e; }
+      },
+      asegurar: (t, cab) => ensureTab(fileId, t, cab, token),
+      anexar: (t, filas) => sheetsReq(`${SHEETS_BASE}/${id}/values/${encodeURIComponent(t)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, { method: 'POST', body: { values: filas } }, token),
+      escribir: (rango, filas) => sheetsReq(`${SHEETS_BASE}/${id}/values:batchUpdate`, { method: 'POST', body: { valueInputOption: 'RAW', data: [{ range: rango, values: filas }] } }, token),
+    });
+  }
+  const gestionCore = async (fileId, demoMode) => GestionIo.crearGestion(await gestionIo(fileId, demoMode), demoMode ? 'demo@centrolit.com.ve' : WebAuth.current()?.email || '');
+  async function getGestion(fileId, demoMode) {
+    if (!demoMode && !fileId) return { ok: false, code: 'sin_fichero', error: 'Falta configurar el fichero de Gestión (Ajustes).' };
+    if (!demoMode && !WebAuth.current()) return { ok: false, code: 'no_session', error: 'Inicia sesión con tu cuenta de Google.' };
+    try {
+      const data = await (await gestionCore(fileId, demoMode)).listar();
+      return { ok: true, data, fetchedAt: new Date().toISOString(), source: demoMode ? 'demo' : 'google' };
+    } catch (e) {
+      if (e.code === 'no_session') return { ok: false, code: 'no_session', error: e.message };
+      if (e.status === 403 || e.status === 404) return { ok: false, code: 'sin_acceso', error: 'Tu cuenta no tiene acceso al fichero de Gestión (inventario). Pide acceso a quien lo administra.' };
+      return { ok: false, code: 'error', error: e.message };
+    }
+  }
+  async function gestionOp(fn, fileId, demoMode) {
+    const r = await fn(await gestionCore(fileId, demoMode));
+    return demoMode ? { ok: true, data: r, demo: true } : { ok: true, data: r };
+  }
+  const gestionAgregar = (tabla, objetos, aprobadoPor, fileId, demoMode) => gestionOp((g) => g.agregar(tabla, objetos, { aprobadoPor }), fileId, demoMode);
+  const gestionActualizar = (tabla, id, cambios, version, fileId, demoMode) => gestionOp((g) => g.actualizar(tabla, id, cambios, version), fileId, demoMode);
+  const gestionAplicar = (lote, fileId, demoMode) => gestionOp((g) => g.aplicar(lote), fileId, demoMode);
+  const gestionRecibirOc = (id, recepcion, version, fileId, demoMode) => gestionOp((g) => g.recibirOc(id, recepcion, version), fileId, demoMode);
+
   // Mismo formato {ok, data, ...} que getPedidos, para reusar bloqueError().
   async function getOfertas(fileId, demoMode) {
     if (!demoMode && !fileId) return { ok: false, code: 'sin_fichero', error: 'Falta configurar el fichero de Pedidos (Ajustes).' };
@@ -503,5 +551,5 @@ const WebData = (() => {
     }
   }
 
-  return { getKpis, getPrecios, getPersonal, accesoKpis, pasarAPedido, guardarLineas, actualizarPedido, getPedidos, enviarOferta, ofertaGanada, ofertaPerdida, ofertaReabrir, getOfertas, guardarParte, estadoParte, getPartes };
+  return { getKpis, getPrecios, getPersonal, accesoKpis, pasarAPedido, guardarLineas, actualizarPedido, getPedidos, enviarOferta, ofertaGanada, ofertaPerdida, ofertaReabrir, getOfertas, guardarParte, estadoParte, getPartes, getGestion, gestionAgregar, gestionActualizar, gestionAplicar, gestionRecibirOc };
 })();

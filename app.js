@@ -34,9 +34,9 @@ const WebApp = (() => {
   }
   const views = {};
   let vista = 'cotizador';
-  let cfg = { demo: false, preciosFileId: '', kpisFileId: '', pedidosFileId: '', statusPedidosFileId: '', personalFileId: '' };
+  let cfg = { demo: false, preciosFileId: '', kpisFileId: '', pedidosFileId: '', statusPedidosFileId: '', personalFileId: '', gestionFileId: '' };
   let empresa = {};
-  let acceso = null, precios = null, kpis = null, pedidos = null, ofertas = null, partes = null, personal = null;
+  let acceso = null, precios = null, kpis = null, pedidos = null, ofertas = null, partes = null, personal = null, gestion = null;
 
   function cfgLoad() {
     // Por defecto del build (config/app.config.json, vía scripts/build-web.js): así nadie tiene
@@ -51,6 +51,7 @@ const WebApp = (() => {
       pedidosFileId: window.CENTROLIT_WEB_CONFIG?.pedidosFileId || '',
       statusPedidosFileId: window.CENTROLIT_WEB_CONFIG?.statusPedidosFileId || '',
       personalFileId: window.CENTROLIT_WEB_CONFIG?.personalFileId || '',
+      gestionFileId: window.CENTROLIT_WEB_CONFIG?.gestionFileId || '',
     };
     let guardado = {};
     try { guardado = JSON.parse(localStorage.getItem('centrolit.web.cfg') || '{}'); } catch { guardado = {}; }
@@ -59,6 +60,7 @@ const WebApp = (() => {
     if (!guardado.pedidosFileId) delete guardado.pedidosFileId;
     if (!guardado.statusPedidosFileId) delete guardado.statusPedidosFileId;
     if (!guardado.personalFileId) delete guardado.personalFileId;
+    if (!guardado.gestionFileId) delete guardado.gestionFileId;
     cfg = { ...porDefecto, ...guardado };
   }
   function cfgSave(patch) {
@@ -102,13 +104,14 @@ const WebApp = (() => {
   }
 
   async function cargarTodo(refresh) {
-    [precios, acceso, pedidos, ofertas, partes, personal] = await Promise.all([
+    [precios, acceso, pedidos, ofertas, partes, personal, gestion] = await Promise.all([
       WebData.getPrecios({ fileId: cfg.preciosFileId, demoMode: cfg.demo, refresh }),
       WebData.accesoKpis(cfg.kpisFileId, cfg.demo),
       WebData.getPedidos(cfg.pedidosFileId, cfg.statusPedidosFileId, 'Pedidos', cfg.demo),
       WebData.getOfertas(cfg.pedidosFileId, cfg.demo),
       WebData.getPartes(cfg.pedidosFileId, cfg.demo),
       WebData.getPersonal({ fileId: cfg.personalFileId, demoMode: cfg.demo, refresh }),
+      WebData.getGestion(cfg.gestionFileId, cfg.demo),
     ]);
     kpis = acceso.visible ? await WebData.getKpis({ fileId: cfg.kpisFileId, demoMode: cfg.demo, refresh }) : null;
     if (!cfg.demo && precios?.code === 'no_session') return pantallaLogin();
@@ -123,6 +126,7 @@ const WebApp = (() => {
       { id: 'pedidos', icono: '📦', texto: 'Pedidos' },
       { id: 'clientes', icono: '👤', texto: 'Clientes' },
       { id: 'produccion', icono: '🏭', texto: 'Producción' },
+      { id: 'inventario', icono: '🏬', texto: 'Inventario' },
       { id: 'personal', icono: '🧑‍🔧', texto: 'Personal' },
       { id: 'dashboard', icono: '📊', texto: 'Cuadro de Mando', soloAcceso: true },
       { id: 'ajustes', icono: '⚙️', texto: 'Ajustes' },
@@ -134,15 +138,15 @@ const WebApp = (() => {
         <div class="sidebar-foot">${cfg.demo ? 'Modo demo' : esc(email || '')}<br>Web ${esc(WEB_VERSION.version)}</div>
       </nav>
       <div class="main"><div class="aviso-version" id="avisoVersion" hidden></div><div class="topbar"><div><h1 id="tTitulo"></h1><div class="sub" id="tSub"></div></div><div class="right" id="tRight"></div></div>
-      <div class="content"><div id="v-cotizador"></div><div id="v-calculadora" hidden></div><div id="v-ofertas" hidden></div><div id="v-pedidos" hidden></div><div id="v-clientes" hidden></div><div id="v-produccion" hidden></div><div id="v-personal" hidden></div><div id="v-dashboard" hidden></div><div id="v-ajustes" hidden></div></div></div></div>`;
-    for (const id of ['cotizador', 'calculadora', 'ofertas', 'pedidos', 'clientes', 'produccion', 'personal', 'dashboard', 'ajustes']) views[id] = document.getElementById('v-' + id);
+      <div class="content"><div id="v-cotizador"></div><div id="v-calculadora" hidden></div><div id="v-ofertas" hidden></div><div id="v-pedidos" hidden></div><div id="v-clientes" hidden></div><div id="v-produccion" hidden></div><div id="v-inventario" hidden></div><div id="v-personal" hidden></div><div id="v-dashboard" hidden></div><div id="v-ajustes" hidden></div></div></div></div>`;
+    for (const id of ['cotizador', 'calculadora', 'ofertas', 'pedidos', 'clientes', 'produccion', 'inventario', 'personal', 'dashboard', 'ajustes']) views[id] = document.getElementById('v-' + id);
 
     root.querySelector('.sidebar').onclick = (e) => {
       const b = e.target.closest('[data-v]');
       if (b) mostrar(b.dataset.v);
     };
     document.getElementById('tRight').onclick = (e) => e.target.closest('[data-act="refrescar"]') && refrescar();
-    for (const v of ['cotizador', 'calculadora', 'ofertas', 'pedidos', 'clientes', 'produccion', 'personal', 'dashboard']) {
+    for (const v of ['cotizador', 'calculadora', 'ofertas', 'pedidos', 'clientes', 'produccion', 'inventario', 'personal', 'dashboard']) {
       views[v].onclick = (e) => e.target.closest('[data-act="refrescar"]') && refrescar();
     }
 
@@ -197,6 +201,24 @@ const WebApp = (() => {
     };
   }
 
+  // Inventario (Sheet de Gestión aparte): misma pantalla que el escritorio, aquí por Sheets API directo.
+  function opcionesInventario() {
+    return {
+      get precios() { return precios; },
+      get pedidos() { return pedidos; },
+      email: WebAuth.current()?.email || (cfg.demo ? 'demo@centrolit.com.ve' : ''),
+      demo: !!cfg.demo,
+      esDireccion: !!(acceso && acceso.visible),
+      api: {
+        recargar: async () => { gestion = await WebData.getGestion(cfg.gestionFileId, cfg.demo); return gestion; },
+        agregar: (tabla, objetos, aprobadoPor) => WebData.gestionAgregar(tabla, objetos, aprobadoPor, cfg.gestionFileId, cfg.demo),
+        actualizar: (tabla, id, cambios, version) => WebData.gestionActualizar(tabla, id, cambios, version, cfg.gestionFileId, cfg.demo),
+        aplicar: (lote) => WebData.gestionAplicar(lote, cfg.gestionFileId, cfg.demo),
+        recibirOc: (id, recepcion, version) => WebData.gestionRecibirOc(id, recepcion, version, cfg.gestionFileId, cfg.demo),
+      },
+    };
+  }
+
   function nuevoParte(prefill) { mostrar('produccion'); Produccion.mostrarPartes(); Partes.nuevo(prefill); }
   function verParte(numero) { mostrar('produccion'); Produccion.mostrarPartes(); Partes.ver(numero); }
 
@@ -238,6 +260,7 @@ const WebApp = (() => {
     Pedidos.mount(views.pedidos, pedidos, opcionesPedidos());
     Clientes.mount(views.clientes, pedidos);
     Produccion.mount(views.produccion, pedidos, partes, opcionesPartes());
+    Inventario.mount(views.inventario, gestion, opcionesInventario());
     Personal.mount(views.personal, personal);
     if (acceso.visible && kpis) Dashboard.mount(views.dashboard, kpis);
     montarAjustes();
@@ -268,6 +291,8 @@ const WebApp = (() => {
         <input type="text" id="urlStatusPedidos" placeholder="Pega el enlace del fichero en Drive" value="${esc(cfg.statusPedidosFileId ? 'https://drive.google.com/file/d/' + cfg.statusPedidosFileId : '')}">
         <label>Personal (nombre y cargo)</label>
         <input type="text" id="urlPersonal" placeholder="Pega el enlace de la hoja de Google" value="${esc(cfg.personalFileId ? 'https://docs.google.com/spreadsheets/d/' + cfg.personalFileId : '')}">
+        <label>Gestión (inventario, compras, producción)</label>
+        <input type="text" id="urlGestion" placeholder="Pega el enlace de la hoja de Google" value="${esc(cfg.gestionFileId ? 'https://docs.google.com/spreadsheets/d/' + cfg.gestionFileId : '')}">
         <div class="hint">Precios, KPIs y Personal deben ser hojas nativas de Google Sheets (ver docs/HOJAS-GOOGLE.md). El fichero de estado de pedidos es la excepción: es el .xlsx real del equipo tal cual vive en Drive. Si tu cuenta no tiene permiso sobre la hoja de KPIs, el Cuadro de Mando no aparece.</div>
         <div class="btnrow" style="margin-top:12px"><button class="btn" data-act="guardar">Guardar enlaces</button></div>
       </div>
@@ -305,6 +330,9 @@ const WebApp = (() => {
           const urlPedidos = views.ajustes.querySelector('#urlPedidos').value;
           const urlStatusPedidos = views.ajustes.querySelector('#urlStatusPedidos').value;
           const urlPersonal = views.ajustes.querySelector('#urlPersonal').value;
+          const urlGestion = views.ajustes.querySelector('#urlGestion').value;
+          const idGestion = extraer(urlGestion);
+          if (urlGestion.trim() && !idGestion) return toast('El enlace de Gestión no parece válido.', 'error');
           const idPrecios = extraer(urlPrecios);
           const idKpis = extraer(urlKpis);
           const idPedidos = extraer(urlPedidos);
@@ -315,7 +343,7 @@ const WebApp = (() => {
           if (urlPedidos.trim() && !idPedidos) return toast('El enlace de Pedidos no parece válido.', 'error');
           if (urlStatusPedidos.trim() && !idStatusPedidos) return toast('El enlace del fichero de estado de pedidos no parece válido.', 'error');
           if (urlPersonal.trim() && !idPersonal) return toast('El enlace del fichero de Personal no parece válido.', 'error');
-          cfgSave({ preciosFileId: idPrecios, kpisFileId: idKpis, pedidosFileId: idPedidos, statusPedidosFileId: idStatusPedidos, personalFileId: idPersonal });
+          cfgSave({ preciosFileId: idPrecios, kpisFileId: idKpis, pedidosFileId: idPedidos, statusPedidosFileId: idStatusPedidos, personalFileId: idPersonal, gestionFileId: idGestion });
           toast('Guardado.');
         }
         if (!cfg.demo && !WebAuth.current()) return pantallaLogin();
@@ -338,6 +366,7 @@ const WebApp = (() => {
       pedidos: ['Pedidos', 'Pedidos reales (STATUS PEDIDOS.xlsx) y ofertas pasadas a pedido desde el Cotizador.', pedidos && estadoDatos(pedidos, 'Pedidos')],
       clientes: ['Clientes', 'Derivado de los pedidos reales, con datos de contacto cuando vienen del Cotizador.', pedidos && estadoDatos(pedidos, 'Pedidos')],
       produccion: ['Producción', 'Partes de producción enviados a administración y estado de fabricación/montaje.', partes && estadoDatos(partes, 'Partes')],
+      inventario: ['Inventario', 'Existencias, reservas por pedido, compras y control de movimientos.', gestion && estadoDatos(gestion, 'Inventario')],
       personal: ['Personal', 'Nombre y cargo del equipo de planta e instalación.', personal && estadoDatos(personal, 'Personal')],
       dashboard: ['Cuadro de Mando', 'Última semana cargada por área — solo Dirección.', kpis && estadoDatos(kpis, 'KPIs')],
       ajustes: ['Ajustes', 'Cuenta de Google y ficheros de datos.', ''],
