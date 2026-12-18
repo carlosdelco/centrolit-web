@@ -5,6 +5,38 @@
 // (window.print() y un XML descargado por Blob) — ver src/renderer/cotizador.js.
 
 const WebApp = (() => {
+  // Menú agrupado (igual que escritorio). modulo: true = pantallas de la socia (src/renderer/modulos.js).
+  const NAV = [
+    { grupo: 'Comercial' },
+    { id: 'cotizador', icono: '🧮', texto: 'Cotizador' },
+    { id: 'calculadora', icono: '📐', texto: 'Calculadora' },
+    { id: 'ofertas', icono: '📨', texto: 'Ofertas' },
+    { id: 'pedidos', icono: '📦', texto: 'Pedidos' },
+    { id: 'clientes', icono: '👤', texto: 'Clientes' },
+    { id: 'ventas', icono: '💼', texto: 'Ventas y CRM', modulo: true },
+    { id: 'marketing', icono: '📣', texto: 'Marketing y post venta', modulo: true },
+    { grupo: 'Operaciones' },
+    { id: 'produccion', icono: '🏭', texto: 'Producción' },
+    { id: 'inventario', icono: '🏬', texto: 'Inventario', modulo: true },
+    { id: 'proveedores', icono: '🛒', texto: 'Compras y proveedores', modulo: true },
+    { id: 'instalacion', icono: '🏗️', texto: 'Instalación', modulo: true },
+    { id: 'calidad', icono: '✅', texto: 'Calidad', modulo: true },
+    { id: 'mantenimiento', icono: '🔧', texto: 'Mantenimiento', modulo: true },
+    { grupo: 'Equipo y soporte' },
+    { id: 'personal', icono: '🧑‍🔧', texto: 'Personal' },
+    { id: 'rrhh', icono: '🦺', texto: 'RRHH y normativa', modulo: true },
+    { id: 'it', icono: '💻', texto: 'IT', modulo: true },
+    { id: 'avisos', icono: '🔔', texto: 'Notificaciones', modulo: true },
+    { id: 'flujo', icono: '🔀', texto: 'Flujo del pedido', modulo: true },
+    { grupo: 'Dirección', soloAcceso: true },
+    { id: 'direccion', icono: '🧭', texto: 'Dirección', modulo: true, soloAcceso: true },
+    { id: 'finanzas', icono: '💰', texto: 'Finanzas', modulo: true, soloAcceso: true },
+    { id: 'dashboard', icono: '📊', texto: 'Cuadro de Mando', soloAcceso: true },
+    { grupo: '' },
+    { id: 'ajustes', icono: '⚙️', texto: 'Ajustes' },
+  ];
+  const IDS = NAV.filter((n) => n.id).map((n) => n.id);
+  const MODULOS = NAV.filter((n) => n.modulo).map((n) => n.id);
   const root = document.getElementById('root');
   // Versión de ESTA copia de la web (la pone scripts/build-web.js al publicar).
   const WEB_VERSION = window.CENTROLIT_WEB_CONFIG?.webVersion || { version: 'sin versión', built: '' };
@@ -36,7 +68,7 @@ const WebApp = (() => {
   let vista = 'cotizador';
   let cfg = { demo: false, preciosFileId: '', kpisFileId: '', pedidosFileId: '', statusPedidosFileId: '', personalFileId: '', gestionFileId: '' };
   let empresa = {};
-  let acceso = null, precios = null, kpis = null, pedidos = null, ofertas = null, partes = null, personal = null, gestion = null;
+  let acceso = null, precios = null, kpis = null, pedidos = null, ofertas = null, partes = null, personal = null, modulos = null;
 
   function cfgLoad() {
     // Por defecto del build (config/app.config.json, vía scripts/build-web.js): así nadie tiene
@@ -104,14 +136,14 @@ const WebApp = (() => {
   }
 
   async function cargarTodo(refresh) {
-    [precios, acceso, pedidos, ofertas, partes, personal, gestion] = await Promise.all([
+    [precios, acceso, pedidos, ofertas, partes, personal, modulos] = await Promise.all([
       WebData.getPrecios({ fileId: cfg.preciosFileId, demoMode: cfg.demo, refresh }),
       WebData.accesoKpis(cfg.kpisFileId, cfg.demo),
       WebData.getPedidos(cfg.pedidosFileId, cfg.statusPedidosFileId, 'Pedidos', cfg.demo),
       WebData.getOfertas(cfg.pedidosFileId, cfg.demo),
       WebData.getPartes(cfg.pedidosFileId, cfg.demo),
       WebData.getPersonal({ fileId: cfg.personalFileId, demoMode: cfg.demo, refresh }),
-      WebData.getGestion(cfg.gestionFileId, cfg.demo),
+      WebData.getModulos(cfg.gestionFileId, cfg.demo),
     ]);
     kpis = acceso.visible ? await WebData.getKpis({ fileId: cfg.kpisFileId, demoMode: cfg.demo, refresh }) : null;
     if (!cfg.demo && precios?.code === 'no_session') return pantallaLogin();
@@ -119,39 +151,27 @@ const WebApp = (() => {
 
   function shell() {
     const email = WebAuth.current()?.email;
-    const NAV = [
-      { id: 'cotizador', icono: '🧮', texto: 'Cotizador' },
-      { id: 'calculadora', icono: '📐', texto: 'Calculadora' },
-      { id: 'ofertas', icono: '📨', texto: 'Ofertas' },
-      { id: 'pedidos', icono: '📦', texto: 'Pedidos' },
-      { id: 'clientes', icono: '👤', texto: 'Clientes' },
-      { id: 'produccion', icono: '🏭', texto: 'Producción' },
-      { id: 'inventario', icono: '🏬', texto: 'Inventario' },
-      { id: 'personal', icono: '🧑‍🔧', texto: 'Personal' },
-      { id: 'dashboard', icono: '📊', texto: 'Cuadro de Mando', soloAcceso: true },
-      { id: 'ajustes', icono: '⚙️', texto: 'Ajustes' },
-    ];
     root.innerHTML = `<div class="app">
       <nav class="sidebar">
         <div class="brand"><img src="assets/logo.png" alt=""><div><div class="t1">Grupo Centrolit</div><div class="t2">Cotizador y Mando (web)</div></div></div>
-        ${NAV.filter((n) => !n.soloAcceso || acceso.visible).map((n) => `<button class="navitem" data-v="${n.id}"><span class="ico">${n.icono}</span>${n.texto}</button>`).join('')}
+        <div class="nav-lista">${NAV.filter((n) => !n.soloAcceso || acceso.visible).map((n) => (n.id ? `<button class="navitem" data-v="${n.id}"><span class="ico">${n.icono}</span>${n.texto}</button>` : `<div class="nav-grupo">${esc(n.grupo)}</div>`)).join('')}</div>
         <div class="sidebar-foot">${cfg.demo ? 'Modo demo' : esc(email || '')}<br>Web ${esc(WEB_VERSION.version)}</div>
       </nav>
       <div class="main"><div class="aviso-version" id="avisoVersion" hidden></div><div class="topbar"><div><h1 id="tTitulo"></h1><div class="sub" id="tSub"></div></div><div class="right" id="tRight"></div></div>
-      <div class="content"><div id="v-cotizador"></div><div id="v-calculadora" hidden></div><div id="v-ofertas" hidden></div><div id="v-pedidos" hidden></div><div id="v-clientes" hidden></div><div id="v-produccion" hidden></div><div id="v-inventario" hidden></div><div id="v-personal" hidden></div><div id="v-dashboard" hidden></div><div id="v-ajustes" hidden></div></div></div></div>`;
-    for (const id of ['cotizador', 'calculadora', 'ofertas', 'pedidos', 'clientes', 'produccion', 'inventario', 'personal', 'dashboard', 'ajustes']) views[id] = document.getElementById('v-' + id);
+      <div class="content">${IDS.map((id, i) => `<div id="v-${id}"${i ? ' hidden' : ''}></div>`).join('')}</div></div></div>`;
+    for (const id of IDS) views[id] = document.getElementById('v-' + id);
 
     root.querySelector('.sidebar').onclick = (e) => {
       const b = e.target.closest('[data-v]');
       if (b) mostrar(b.dataset.v);
     };
     document.getElementById('tRight').onclick = (e) => e.target.closest('[data-act="refrescar"]') && refrescar();
-    for (const v of ['cotizador', 'calculadora', 'ofertas', 'pedidos', 'clientes', 'produccion', 'inventario', 'personal', 'dashboard']) {
+    for (const v of ['cotizador', 'calculadora', 'ofertas', 'pedidos', 'clientes', 'produccion', 'personal', 'dashboard']) {
       views[v].onclick = (e) => e.target.closest('[data-act="refrescar"]') && refrescar();
     }
 
     montarModulos();
-    if (vista === 'dashboard' && !acceso.visible) vista = 'cotizador';
+    if (NAV.find((n) => n.id === vista)?.soloAcceso && !acceso.visible) vista = 'cotizador';
     mostrar(vista);
     comprobarVersion();
     if (!window.__vigilaVersion) {
@@ -195,27 +215,28 @@ const WebApp = (() => {
       estado: (numero, est) => WebData.estadoParte(numero, est, cfg.pedidosFileId, cfg.demo),
       recargar: async () => { partes = await WebData.getPartes(cfg.pedidosFileId, cfg.demo); return partes; },
       refrescar: () => refrescar(),
+      montarPlan: (el) => Modulos.montar('produccion', el),
+      alMostrarPlan: () => Modulos.alMostrar('produccion'),
       imprimir: async () => { window.print(); },
       logoSrc: 'assets/logo.png',
       empresa: empresa,
     };
   }
 
-  // Inventario (Sheet de Gestión aparte): misma pantalla que el escritorio, aquí por Sheets API directo.
-  function opcionesInventario() {
+  // Módulos de Gestión (pantallas de la socia, Sheet de Gestión aparte): misma pantalla que el escritorio.
+  function opcionesModulos() {
     return {
-      get precios() { return precios; },
-      get pedidos() { return pedidos; },
       email: WebAuth.current()?.email || (cfg.demo ? 'demo@centrolit.com.ve' : ''),
-      demo: !!cfg.demo,
       esDireccion: !!(acceso && acceso.visible),
-      api: {
-        recargar: async () => { gestion = await WebData.getGestion(cfg.gestionFileId, cfg.demo); return gestion; },
-        agregar: (tabla, objetos, aprobadoPor) => WebData.gestionAgregar(tabla, objetos, aprobadoPor, cfg.gestionFileId, cfg.demo),
-        actualizar: (tabla, id, cambios, version) => WebData.gestionActualizar(tabla, id, cambios, version, cfg.gestionFileId, cfg.demo),
-        aplicar: (lote) => WebData.gestionAplicar(lote, cfg.gestionFileId, cfg.demo),
-        recibirOc: (id, recepcion, version) => WebData.gestionRecibirOc(id, recepcion, version, cfg.gestionFileId, cfg.demo),
-      },
+      demo: !!cfg.demo,
+      pedidos: () => pedidos,
+      ofertas: () => ofertas,
+      personal: () => personal,
+      precios: () => precios,
+      api: { cargar: () => WebData.getModulos(cfg.gestionFileId, cfg.demo), sincronizar: (lote) => WebData.sincronizarModulos(lote, cfg.gestionFileId, cfg.demo) },
+      ofertaGanada: (id) => WebData.ofertaGanada(id, cfg.pedidosFileId, cfg.demo),
+      ofertaPerdida: (id, motivo, nota) => WebData.ofertaPerdida(id, motivo, nota, cfg.pedidosFileId, cfg.demo),
+      alCambiarOfertas: async () => { ofertas = await WebData.getOfertas(cfg.pedidosFileId, cfg.demo); await opcionesOfertas().alCambiar(); Ofertas.mount(views.ofertas, ofertas, opcionesOfertas()); },
     };
   }
 
@@ -239,6 +260,7 @@ const WebApp = (() => {
         Pedidos.mount(views.pedidos, pedidos, opcionesPedidos());
         Clientes.mount(views.clientes, pedidos);
         Produccion.mount(views.produccion, pedidos, partes, opcionesPartes());
+        Modulos.actualizarDatosApp();
       },
       irAPedidos: () => mostrar('pedidos'),
     };
@@ -260,7 +282,8 @@ const WebApp = (() => {
     Pedidos.mount(views.pedidos, pedidos, opcionesPedidos());
     Clientes.mount(views.clientes, pedidos);
     Produccion.mount(views.produccion, pedidos, partes, opcionesPartes());
-    Inventario.mount(views.inventario, gestion, opcionesInventario());
+    Modulos.cargar(modulos, opcionesModulos());
+    MODULOS.forEach((id) => { if (views[id]) Modulos.montar(id, views[id]); });
     Personal.mount(views.personal, personal);
     if (acceso.visible && kpis) Dashboard.mount(views.dashboard, kpis);
     montarAjustes();
@@ -291,7 +314,7 @@ const WebApp = (() => {
         <input type="text" id="urlStatusPedidos" placeholder="Pega el enlace del fichero en Drive" value="${esc(cfg.statusPedidosFileId ? 'https://drive.google.com/file/d/' + cfg.statusPedidosFileId : '')}">
         <label>Personal (nombre y cargo)</label>
         <input type="text" id="urlPersonal" placeholder="Pega el enlace de la hoja de Google" value="${esc(cfg.personalFileId ? 'https://docs.google.com/spreadsheets/d/' + cfg.personalFileId : '')}">
-        <label>Gestión (inventario, compras, producción)</label>
+        <label>Gestión (inventario, compras, producción, instalación, calidad, mantenimiento, CRM…)</label>
         <input type="text" id="urlGestion" placeholder="Pega el enlace de la hoja de Google" value="${esc(cfg.gestionFileId ? 'https://docs.google.com/spreadsheets/d/' + cfg.gestionFileId : '')}">
         <div class="hint">Precios, KPIs y Personal deben ser hojas nativas de Google Sheets (ver docs/HOJAS-GOOGLE.md). El fichero de estado de pedidos es la excepción: es el .xlsx real del equipo tal cual vive en Drive. Si tu cuenta no tiene permiso sobre la hoja de KPIs, el Cuadro de Mando no aparece.</div>
         <div class="btnrow" style="margin-top:12px"><button class="btn" data-act="guardar">Guardar enlaces</button></div>
@@ -365,15 +388,15 @@ const WebApp = (() => {
       ofertas: ['Ofertas', 'Ofertas enviadas desde el Cotizador: márcalas como ganadas (pasan a Pedidos) o perdidas.', ofertas && estadoDatos(ofertas, 'Ofertas')],
       pedidos: ['Pedidos', 'Pedidos reales (STATUS PEDIDOS.xlsx) y ofertas pasadas a pedido desde el Cotizador.', pedidos && estadoDatos(pedidos, 'Pedidos')],
       clientes: ['Clientes', 'Derivado de los pedidos reales, con datos de contacto cuando vienen del Cotizador.', pedidos && estadoDatos(pedidos, 'Pedidos')],
-      produccion: ['Producción', 'Partes de producción enviados a administración y estado de fabricación/montaje.', partes && estadoDatos(partes, 'Partes')],
-      inventario: ['Inventario', 'Existencias, reservas por pedido, compras y control de movimientos.', gestion && estadoDatos(gestion, 'Inventario')],
+      produccion: ['Producción', 'Partes de producción, plan y órdenes de producción, y estado de fabricación/montaje.', partes && estadoDatos(partes, 'Partes')],
       personal: ['Personal', 'Nombre y cargo del equipo de planta e instalación.', personal && estadoDatos(personal, 'Personal')],
       dashboard: ['Cuadro de Mando', 'Última semana cargada por área — solo Dirección.', kpis && estadoDatos(kpis, 'KPIs')],
       ajustes: ['Ajustes', 'Cuenta de Google y ficheros de datos.', ''],
     };
-    const [t, s, pill] = titulos[id];
+    const [t, s, pill] = titulos[id] || [...(Modulos.titulos[id] || [id, '']), modulos && estadoDatos(modulos, 'Gestión')];
     document.getElementById('tTitulo').textContent = t;
     document.getElementById('tSub').textContent = s;
+    if (MODULOS.includes(id)) Modulos.alMostrar(id);
     document.getElementById('tRight').innerHTML = id === 'ajustes' ? '' : `${pill || ''}<button class="btn secondary small" data-act="refrescar">↻ Refrescar</button>`;
   }
 

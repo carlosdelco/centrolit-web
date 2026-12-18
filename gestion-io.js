@@ -160,5 +160,236 @@
     return { listar, agregar, actualizar, aplicar, recibirOc };
   }
 
-  return { PERMITIDAS, EDITABLES, LISTAS, crearIo, crearGestion, letra };
+  // =====================================================================================================
+  // MÓDULOS COMPLETOS (pantallas de la socia: inventario, producción, instalación, calidad, mantenimiento,
+  // ventas/CRM, marketing y post venta, compras, RRHH y normativa, IT, avisos).
+  //
+  // Sus pantallas trabajan sobre un estado en memoria `S` y casi nunca llaman a "guardar": cambian los
+  // objetos y repintan. Por eso aquí la persistencia es por DIFERENCIAS: al cargar se guarda la fila cruda
+  // de cada registro; al sincronizar se manda lo nuevo (se anexa) y lo cambiado (se reescribe SU fila solo
+  // si nadie la tocó desde que se leyó: si cambió, se informa el conflicto y no se pisa).
+  //
+  // ESQUEMA: clave de S -> { tab, cols, clave, libro, omitir }
+  //   libro   = solo se anexa (movimientos, conteos, registros…): una edición posterior se rechaza.
+  //   omitir  = campos CONFIDENCIALES (solo Dirección) que nunca se escriben en este Sheet compartido:
+  //             costos/valor del inventario, tarifas de nómina, impacto US$ de fallas de máquina.
+  //   Toda pestaña lleva al final `extra_json`: cualquier campo que una pantalla añada y no esté en las
+  //   columnas se guarda ahí (no se pierde nada aunque las pantallas evolucionen).
+  // Lo que NO está en ESQUEMA vive solo en memoria (pedidos/ofertas/líneas vienen de nuestras hojas;
+  // valuaciones, horas y nómina, finanzas, accesos y registro necesitan un Sheet aparte de Dirección).
+  // =====================================================================================================
+  const T = A.TABLAS;
+  const ESQUEMA = {
+    items: { tab: 'Inv_Items', cols: T.Inv_Items, clave: ['codigo'] },
+    movimientos: { tab: 'Inv_Movimientos', cols: T.Inv_Movimientos, clave: ['id'], libro: true, omitir: ['costo_unitario_usd'] },
+    conteos: { tab: 'Inv_Conteos', cols: T.Inv_Conteos, clave: ['id'], libro: true },
+    etiquetas: { tab: 'Inv_Etiquetas', cols: T.Inv_Etiquetas, clave: ['id'] },
+    ordenesCompra: { tab: 'Ordenes_Compra', cols: T.Ordenes_Compra, clave: ['id'] },
+    ordenesProduccion: { tab: 'Ordenes_Produccion', cols: T.Ordenes_Produccion, clave: ['id'] },
+    registros: { tab: 'Prod_Registros', cols: T.Prod_Registros, clave: ['id'], libro: true },
+    capacidad: { tab: 'Prod_Capacidad', cols: T.Prod_Capacidad, clave: ['fecha', 'linea'] },
+    obras: { tab: 'Obras', cols: T.Obras, clave: ['id'] },
+    partesObra: { tab: 'Obras_Partes', cols: ['id', 'obra_id', 'fecha', 'personas', 'horas', 'm2_dia', 'avance', 'incidencias', 'material_faltante', 'origen', 'registrado_por'], clave: ['id'] },
+    obrasSeguridad: { tab: 'Obras_Seguridad', cols: ['id', 'obra_id', 'fecha', 'hubo', 'estado'], clave: ['id'] },
+    entregas: { tab: 'Entregas', cols: ['pedido_ref', 'cliente', 'comercial', 'fecha_entrega', 'contacto'], clave: ['pedido_ref'] },
+    incidencias: { tab: 'Calidad_Incidencias', cols: T.Calidad_Incidencias, clave: ['id'] },
+    equipos: { tab: 'Mant_Equipos', cols: T.Mant_Equipos, clave: ['codigo'] },
+    ordenesMant: { tab: 'Mant_Ordenes', cols: T.Mant_Ordenes, clave: ['id'], omitir: ['impacto_usd'] },
+    encuestas: { tab: 'Postventa_Encuestas', cols: T.Postventa_Encuestas, clave: ['id'] },
+    seguimientos: { tab: 'Postventa_Seguimientos', cols: T.Postventa_Seguimientos, clave: ['id'] },
+    recordatoriosPV: { tab: 'Postventa_Recordatorios', cols: ['id', 'fecha', 'cliente', 'pedido_ref', 'motivo', 'responsable', 'estado'], clave: ['id'] },
+    leads: { tab: 'Mkt_Leads', cols: T.Mkt_Leads, clave: ['id'] },
+    metricas: { tab: 'Mkt_Metricas', cols: T.Mkt_Metricas, clave: ['semana', 'mes', 'canal', 'cuenta'] },
+    actividades: { tab: 'Mkt_Actividades', cols: T.Mkt_Actividades, clave: ['id'] },
+    clientes: { tab: 'Clientes', cols: T.Clientes, clave: ['id'] },
+    contactos: { tab: 'Contactos', cols: T.Contactos, clave: ['id'], libro: true },
+    ofertasCierre: { tab: 'Ofertas_Cierre', cols: ['id', 'motivo', 'competidor', 'tipo_proyecto', 'estado_ve', 'categoria', 'fecha_cierre'], clave: ['id'] },
+    proveedores: { tab: 'Proveedores', cols: T.Proveedores, clave: ['id'] },
+    planos: { tab: 'Planos', cols: T.Planos, clave: ['id'] },
+    kpiSemanales: { tab: 'Kpi_Semanales', cols: T.Kpi_Semanales, clave: ['semana', 'area', 'kpi'], libro: true },
+    avisos: { tab: 'Avisos', cols: T.Avisos, clave: ['id'] },
+    personal: { tab: 'RRHH_Personal', cols: ['id', 'nombre', 'rol', 'funcion', 'area', 'fecha_ingreso', 'horario'], clave: ['id'], omitir: ['tarifa_hora_usd'] },
+    asignaciones: { tab: 'RRHH_Asignaciones', cols: ['id', 'obra_id', 'persona_id', 'rol', 'desde', 'hasta'], clave: ['id'] },
+    recordatoriosHechos: { tab: 'Recordatorios_Hechos', cols: ['recordatorio_id', 'fecha', 'responsable', 'nota', 'evidencia'], clave: ['recordatorio_id', 'fecha'], libro: true },
+    recordatoriosExtra: { tab: 'Recordatorios', cols: ['id', 'titulo', 'grupo', 'area', 'cada', 'desde', 'texto', 'manual', 'activo'], clave: ['id'] },
+    solicitudesUsuario: { tab: 'Usuarios_Altas', cols: ['id', 'fecha', 'nombre', 'correo', 'perfil', 'estado', 'solicitado_por'], clave: ['id'] },
+    estaciones: { tab: 'IT_Estaciones', cols: T.IT_Estaciones, clave: ['equipo', 'fecha'] },
+    // Ajustes de los módulos (rendimiento por hora de cada línea, conexiones de marketing…): clave → JSON.
+    ajustes: { tab: 'Gestion_Ajustes', cols: ['clave', 'valor_json', 'actualizado_por', 'actualizado_en'], clave: ['clave'] },
+  };
+  Object.values(ESQUEMA).forEach((e) => { if (!e.cols.includes('extra_json')) e.cols = [...e.cols, 'extra_json']; });
+  const ESQUEMA_POR_TAB = Object.fromEntries(Object.entries(ESQUEMA).map(([k, e]) => [e.tab, { ...e, s: k }]));
+
+  const claveDe = (e, o) => e.clave.map((c) => String(o?.[c] ?? '').trim()).join('|');
+  // Fila cruda comparable: todo a texto, sin espacios finales ni celdas vacías al final.
+  const firma = (fila) => {
+    const a = (fila || []).map((v) => String(v ?? '').trim());
+    while (a.length && a[a.length - 1] === '') a.pop();
+    return JSON.stringify(a);
+  };
+
+  /** Fila de Sheets (con su cabecera) -> objeto. *_json se parsea; extra_json se mezcla en el objeto. */
+  function deFilaModulo(fila, cab) {
+    const o = {};
+    let extra = null;
+    cab.forEach((c, i) => {
+      if (!c) return;
+      let v = fila[i] ?? '';
+      if (c === 'extra_json') { try { extra = v ? JSON.parse(v) : null; } catch { extra = null; } return; }
+      if (c.endsWith('_json')) { try { v = v === '' ? null : typeof v === 'string' ? JSON.parse(v) : v; } catch { /* texto suelto: se deja tal cual */ } }
+      o[c] = v;
+    });
+    if (extra && typeof extra === 'object' && !Array.isArray(extra)) Object.entries(extra).forEach(([k, v]) => { if (!(k in o)) o[k] = v; });
+    return o;
+  }
+
+  /** Objeto -> fila en el orden de `cab`. Campos internos (_x), funciones y confidenciales no se escriben. */
+  function aFilaModulo(obj, cab, e) {
+    const omitir = new Set(e.omitir || []);
+    const enCab = new Set(cab);
+    return cab.map((c) => {
+      if (c === 'extra_json') {
+        const extra = {};
+        Object.entries(obj || {}).forEach(([k, v]) => {
+          if (enCab.has(k) || k.startsWith('_') || omitir.has(k) || typeof v === 'function' || v === undefined) return;
+          extra[k] = v;
+        });
+        return Object.keys(extra).length ? celda(JSON.stringify(extra)) : '';
+      }
+      if (omitir.has(c)) return '';
+      const v = obj?.[c];
+      if (v == null) return '';
+      if (typeof v === 'object') return celda(JSON.stringify(v));
+      if (typeof v === 'boolean') return v ? 'Sí' : 'No';
+      return celda(v);
+    });
+  }
+
+  // io en memoria con la misma interfaz que Sheets (modo demo y pruebas): { tab: [[cabecera], ...filas] }.
+  function sheetsMemoria(store = {}) {
+    const parse = (rango) => { const m = /^(.+)!A(\d+):[A-Z]+(\d+)$/.exec(rango); return m ? { tab: m[1], fila: Number(m[2]) } : null; };
+    return {
+      store,
+      titulos: async () => Object.keys(store),
+      leerVarias: async (tabs) => Object.fromEntries(tabs.map((t) => [t, JSON.parse(JSON.stringify(store[t] || []))])),
+      asegurar: async (t, cab) => { if (!store[t]) store[t] = [cab.slice()]; },
+      anexar: async (t, filas) => {
+        const st = (store[t] = store[t] || []);
+        const desde = st.length + 1;
+        st.push(...filas.map((f) => f.slice()));
+        return `${t}!A${desde}:${letra(Math.max(0, (st[0] || []).length - 1))}${st.length}`;
+      },
+      escribirVarios: async (datos) => {
+        datos.forEach(({ range, values }) => {
+          const p = parse(range);
+          if (!p) throw new Error('Rango inválido: ' + range);
+          values.forEach((f, k) => { store[p.tab][p.fila - 1 + k] = f.slice(); });
+        });
+      },
+    };
+  }
+
+  /**
+   * @param sheets { titulos(), leerVarias(tabs), asegurar(tab, cab), anexar(tab, filas), escribirVarios([{range, values}]) }
+   */
+  function crearModulos(sheets) {
+    async function leer(tabs) {
+      const existen = new Set(await sheets.titulos());
+      const pedir = tabs.filter((t) => existen.has(t));
+      const raw = pedir.length ? await sheets.leerVarias(pedir) : {};
+      return Object.fromEntries(tabs.map((t) => [t, raw[t] || []]));
+    }
+
+    /** Todas las pestañas del ESQUEMA: { tab: { cab, filas } } (las que no existen, vacías). */
+    async function cargar() {
+      const raw = await leer(Object.values(ESQUEMA).map((e) => e.tab));
+      const out = {};
+      Object.entries(raw).forEach(([t, filas]) => {
+        out[t] = { cab: (filas[0] || []).map((c) => String(c ?? '').trim()), filas: filas.slice(1) };
+      });
+      return out;
+    }
+
+    /**
+     * lote: [{ tab, nuevos: [obj], editados: [{ fila, antes, obj }] }]   (fila = índice 0 en los datos, sin cabecera)
+     * Devuelve { anexados, editados, conflictos: [{tab, clave, motivo}], filas: {tab: [{clave, fila}]}, cabs: {tab: cabecera} }.
+     */
+    async function sincronizar(lote) {
+      if (!Array.isArray(lote)) throw new Error('Lote inválido.');
+      const res = { anexados: 0, editados: 0, conflictos: [], filas: {}, cabs: {} };
+      const tabs = [...new Set(lote.map((x) => x && x.tab))];
+      tabs.forEach((t) => { if (!ESQUEMA_POR_TAB[t]) throw new Error(`Tabla no permitida: ${t}`); });
+      const actual = await leer(tabs);
+      const escrituras = [];
+      for (const t of tabs) {
+        const e = ESQUEMA_POR_TAB[t];
+        const items = lote.filter((x) => x.tab === t);
+        const nuevos = items.flatMap((x) => x.nuevos || []);
+        const editados = items.flatMap((x) => x.editados || []);
+        if (nuevos.length + editados.length > 2000) throw new Error('Demasiados cambios de una vez.');
+        let cab = (actual[t][0] || []).map((c) => String(c ?? '').trim());
+        const filas = actual[t].slice(1);
+        if (!cab.length) {
+          await sheets.asegurar(t, e.cols);
+          cab = e.cols.slice();
+        } else if (e.cols.some((c) => !cab.includes(c))) {
+          // Pestaña creada antes con menos columnas: se completan al final (las filas viejas quedan igual).
+          cab = [...cab, ...e.cols.filter((c) => !cab.includes(c))];
+          escrituras.push({ range: `${t}!A1:${letra(cab.length - 1)}1`, values: [cab] });
+        }
+        const ultima = letra(cab.length - 1);
+        for (const ed of editados) {
+          const k = claveDe(e, ed.obj);
+          if (e.libro) { res.conflictos.push({ tab: t, clave: k, motivo: 'Este registro es un libro: no se edita, se anota uno nuevo.' }); continue; }
+          const i = Number(ed.fila);
+          if (!Number.isInteger(i) || i < 0 || i >= filas.length || firma(filas[i]) !== firma(ed.antes)) {
+            res.conflictos.push({ tab: t, clave: k, motivo: 'Otra persona lo cambió mientras lo editaba.' });
+            continue;
+          }
+          escrituras.push({ range: `${t}!A${i + 2}:${ultima}${i + 2}`, values: [aFilaModulo(ed.obj, cab, e)] });
+          res.editados++;
+        }
+        const existentes = new Set(filas.map((f) => claveDe(e, deFilaModulo(f, cab))));
+        const anexar = [];
+        for (const o of nuevos) {
+          const k = claveDe(e, o);
+          if (!k.replace(/\|/g, '')) { res.conflictos.push({ tab: t, clave: '', motivo: 'Registro sin identificador.' }); continue; }
+          if (existentes.has(k)) { res.conflictos.push({ tab: t, clave: k, motivo: 'Ya existe un registro con ese identificador (lo creó otra persona a la vez).' }); continue; }
+          existentes.add(k);
+          anexar.push({ clave: k, fila: aFilaModulo(o, cab, e) });
+        }
+        res.cabs[t] = cab;
+        if (anexar.length) {
+          // La API devuelve el rango escrito ("Tab!A12:K14"): así se sabe en qué fila quedó cada registro
+          // nuevo y se puede editar después sin volver a leer todo. Si no lo da, la app recarga.
+          const rango = await sheets.anexar(t, anexar.map((x) => x.fila));
+          const m = /!A(\d+)/.exec(String(rango || ''));
+          res.filas[t] = anexar.map((x, k) => ({ clave: x.clave, fila: m ? Number(m[1]) - 2 + k : null }));
+          res.anexados += anexar.length;
+        }
+      }
+      if (escrituras.length) await sheets.escribirVarios(escrituras);
+      return res;
+    }
+
+    return { cargar, sincronizar };
+  }
+
+  // Modo demo: una "hoja" en memoria con los datos de ejemplo (data/demo/modulos.json). Lo que no va al
+  // Sheet compartido (pedidos/ofertas de ejemplo de la socia, valuación, horas, nómina…) va en `memoria`.
+  const AJUSTES_CLAVES = ['configProduccion', 'conexionesMkt', 'sitiosMkt', 'seguridad', 'estacionesEsperadas'];
+  function demoModulos(d) {
+    const store = {};
+    Object.entries(ESQUEMA).forEach(([k, e]) => {
+      const lista = k === 'ajustes'
+        ? AJUSTES_CLAVES.filter((c) => d[c] != null).map((c) => ({ clave: c, valor_json: d[c] }))
+        : d[k] || [];
+      if (lista.length) store[e.tab] = [e.cols.slice(), ...lista.map((o) => aFilaModulo(o, e.cols, e))];
+    });
+    const memoria = {};
+    ['pedidos', 'lineas', 'ofertas', 'usuarios', 'valuacion', 'horas', 'cobros', 'rrhhConfig', 'correos', 'HOY'].forEach((c) => { if (d[c] != null) memoria[c] = d[c]; });
+    return { sheets: sheetsMemoria(store), memoria };
+  }
+
+  return { PERMITIDAS, EDITABLES, LISTAS, crearIo, crearGestion, letra, ESQUEMA, AJUSTES_CLAVES, demoModulos, ESQUEMA_POR_TAB, claveDe, firma, deFilaModulo, aFilaModulo, sheetsMemoria, crearModulos };
 });

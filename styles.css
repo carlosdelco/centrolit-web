@@ -382,3 +382,9 @@ table.partes-tabla td.r,table.partes-tabla th.r{text-align:right;white-space:now
 .ped-doc table.ped-doc-llenar td{height:22px;border:1px solid #ccd3d8;}
 .ped-doc table.ped-doc-llenar th{border:1px solid #ccd3d8;}
 table.parte-tabla td{vertical-align:middle;}
+
+/* ---------- Menú lateral agrupado (muchas pestañas): desplazable, más compacto ---------- */
+.sidebar .nav-lista{flex:1;overflow-y:auto;min-height:0;}
+.sidebar .navitem{padding:7px 18px;font-size:13.5px;}
+.nav-grupo{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#9FB0BA;margin:12px 18px 3px;}
+.nav-grupo:empty{margin:6px 0;border-top:1px solid rgba(255,255,255,.12);}

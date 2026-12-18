@@ -520,6 +520,53 @@ const WebData = (() => {
   const gestionAplicar = (lote, fileId, demoMode) => gestionOp((g) => g.aplicar(lote), fileId, demoMode);
   const gestionRecibirOc = (id, recepcion, version, fileId, demoMode) => gestionOp((g) => g.recibirOc(id, recepcion, version), fileId, demoMode);
 
+  // ---------- Módulos completos de Gestión (pantallas de la socia): misma lógica que escritorio ----------
+  let demoModulosMem = null;
+  async function modulosSheets(fileId, demoMode) {
+    if (demoMode) {
+      if (!demoModulosMem) demoModulosMem = GestionIo.demoModulos(await fetch('demo/modulos.json').then((r) => r.json()));
+      return demoModulosMem.sheets;
+    }
+    if (!fileId) throw Object.assign(new Error('Falta configurar el fichero de Gestión (Ajustes).'), { code: 'sin_fichero' });
+    const token = await WebAuth.getAccessToken();
+    const id = encodeURIComponent(fileId);
+    return {
+      titulos: async () => ((await sheetsReq(`${SHEETS_BASE}/${id}?fields=sheets.properties.title`, {}, token)).sheets || []).map((s) => s.properties && s.properties.title).filter(Boolean),
+      leerVarias: (tabs) => readTabs(fileId, tabs, token),
+      asegurar: (t, cab) => ensureTab(fileId, t, cab, token),
+      anexar: async (t, filas) => {
+        const j = await sheetsReq(`${SHEETS_BASE}/${id}/values/${encodeURIComponent(t)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, { method: 'POST', body: { values: filas } }, token);
+        return (j && j.updates && j.updates.updatedRange) || '';
+      },
+      escribirVarios: (datos) => sheetsReq(`${SHEETS_BASE}/${id}/values:batchUpdate`, { method: 'POST', body: { valueInputOption: 'RAW', data: datos } }, token),
+    };
+  }
+  function errorModulos(e) {
+    if (e.code === 'no_session' || e.code === 'sin_fichero') return { ok: false, code: e.code, error: e.message };
+    if (e.status === 403 && /insufficient authentication scopes/i.test(e.message)) return { ok: false, code: 'permiso_insuficiente', error: 'Tu sesión de Google no tiene los permisos necesarios: cierra sesión en Ajustes y vuelve a iniciarla.' };
+    if (e.status === 403 || e.status === 404) return { ok: false, code: 'sin_acceso', error: 'Tu cuenta no tiene acceso al fichero de Gestión. Pide acceso a quien lo administra.' };
+    return { ok: false, code: 'error', error: e.message };
+  }
+  async function getModulos(fileId, demoMode) {
+    if (!demoMode && !WebAuth.current()) return { ok: false, code: 'no_session', error: 'Inicia sesión con tu cuenta de Google.' };
+    try {
+      const data = await GestionIo.crearModulos(await modulosSheets(fileId, demoMode)).cargar();
+      return demoMode
+        ? { ok: true, data, memoria: demoModulosMem.memoria, demo: true, fetchedAt: new Date().toISOString(), source: 'demo' }
+        : { ok: true, data, fetchedAt: new Date().toISOString(), source: 'google' };
+    } catch (e) {
+      return errorModulos(e);
+    }
+  }
+  async function sincronizarModulos(lote, fileId, demoMode) {
+    try {
+      const data = await GestionIo.crearModulos(await modulosSheets(fileId, demoMode)).sincronizar(lote);
+      return demoMode ? { ok: true, data, demo: true } : { ok: true, data };
+    } catch (e) {
+      return errorModulos(e);
+    }
+  }
+
   // Mismo formato {ok, data, ...} que getPedidos, para reusar bloqueError().
   async function getOfertas(fileId, demoMode) {
     if (!demoMode && !fileId) return { ok: false, code: 'sin_fichero', error: 'Falta configurar el fichero de Pedidos (Ajustes).' };
@@ -551,5 +598,5 @@ const WebData = (() => {
     }
   }
 
-  return { getKpis, getPrecios, getPersonal, accesoKpis, pasarAPedido, guardarLineas, actualizarPedido, getPedidos, enviarOferta, ofertaGanada, ofertaPerdida, ofertaReabrir, getOfertas, guardarParte, estadoParte, getPartes, getGestion, gestionAgregar, gestionActualizar, gestionAplicar, gestionRecibirOc };
+  return { getKpis, getPrecios, getPersonal, accesoKpis, pasarAPedido, guardarLineas, actualizarPedido, getPedidos, enviarOferta, ofertaGanada, ofertaPerdida, ofertaReabrir, getOfertas, guardarParte, estadoParte, getPartes, getGestion, gestionAgregar, gestionActualizar, gestionAplicar, gestionRecibirOc, getModulos, sincronizarModulos };
 })();

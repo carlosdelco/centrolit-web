@@ -1,0 +1,3535 @@
+{
+ "HOY": "2026-12-08",
+ "pedidos": [
+  {
+   "codigo_pedido": "S-511",
+   "origen_oferta": "CTL-2026-0088",
+   "cliente": "Constructora Delta, C.A.",
+   "tipo_obra": "Galpón industrial",
+   "ciudad_obra": "Maturín",
+   "incluye_montaje": "Sí",
+   "monto_total_usd": 48148.15,
+   "registrado_por": "maria",
+   "fecha_creacion": "2026-11-03",
+   "fecha_requerida": "2026-12-15",
+   "costo_total_usd": "",
+   "cliente_id": "CL-001"
+  },
+  {
+   "codigo_pedido": "P-214",
+   "origen_oferta": "CTL-2026-0091",
+   "cliente": "Alimentos Andinos, C.A.",
+   "tipo_obra": "Cava de frío",
+   "ciudad_obra": "Valencia",
+   "incluye_montaje": "Sí",
+   "monto_total_usd": 31200,
+   "registrado_por": "alberto",
+   "fecha_creacion": "2026-11-10",
+   "fecha_requerida": "2026-12-18",
+   "costo_total_usd": "",
+   "cliente_id": "CL-002"
+  },
+  {
+   "codigo_pedido": "S-516",
+   "origen_oferta": "CTL-2026-0095",
+   "cliente": "Colegio San Ejemplo",
+   "tipo_obra": "Cancha techada",
+   "ciudad_obra": "Maracay",
+   "incluye_montaje": "No",
+   "monto_total_usd": 12850,
+   "registrado_por": "maria",
+   "fecha_creacion": "2026-11-24",
+   "fecha_requerida": "2026-12-11",
+   "costo_total_usd": "",
+   "cliente_id": "CL-003"
+  },
+  {
+   "codigo_pedido": "P-219",
+   "origen_oferta": "CTL-2026-0102",
+   "cliente": "Farmacias del Centro",
+   "tipo_obra": "Local comercial",
+   "ciudad_obra": "Puerto Cabello",
+   "incluye_montaje": "Sí",
+   "monto_total_usd": 9600,
+   "registrado_por": "violeta",
+   "fecha_creacion": "2026-12-01",
+   "fecha_requerida": "2026-12-22",
+   "costo_total_usd": "",
+   "cliente_id": "CL-004"
+  },
+  {
+   "codigo_pedido": "S-498",
+   "origen_oferta": "CTL-2026-0071",
+   "cliente": "Logística Oriente, C.A.",
+   "tipo_obra": "Depósito",
+   "ciudad_obra": "Barcelona",
+   "incluye_montaje": "Sí",
+   "monto_total_usd": 22400,
+   "registrado_por": "alberto",
+   "fecha_creacion": "2026-09-15",
+   "fecha_requerida": "2026-10-20",
+   "costo_total_usd": "",
+   "cliente_id": "CL-005"
+  },
+  {
+   "codigo_pedido": "S-470",
+   "cliente": "Agropecuaria Llanos",
+   "cliente_id": "CL-006",
+   "tipo_obra": "Galpón avícola",
+   "ciudad_obra": "Calabozo",
+   "incluye_montaje": "Sí",
+   "monto_total_usd": 27500,
+   "costo_total_usd": 19300,
+   "registrado_por": "maria",
+   "fecha_creacion": "2026-07-20",
+   "estado": "cerrado"
+  },
+  {
+   "codigo_pedido": "S-430",
+   "cliente": "Constructora Delta, C.A.",
+   "cliente_id": "CL-001",
+   "tipo_obra": "Nave",
+   "ciudad_obra": "Maturín",
+   "incluye_montaje": "Sí",
+   "monto_total_usd": 39000,
+   "costo_total_usd": 28100,
+   "registrado_por": "alberto",
+   "fecha_creacion": "2026-04-11",
+   "estado": "cerrado"
+  }
+ ],
+ "lineas": [
+  {
+   "pedido_ref": "S-516",
+   "tipo": "lamina",
+   "producto": "Centrolam SSA",
+   "descripcion": "Cancha · techo curvo",
+   "cantidad": 60,
+   "unidad": "lámina",
+   "largo_m": 12
+  },
+  {
+   "pedido_ref": "S-516",
+   "tipo": "fijacion",
+   "descripcion": "Fijaciones",
+   "cantidad": 1200,
+   "unidad": "unid"
+  },
+  {
+   "pedido_ref": "S-516",
+   "tipo": "flashing",
+   "codigo": "FL-ESQ",
+   "descripcion": "Flashing esquinero 2,40 mts",
+   "cantidad": 24,
+   "unidad": "pza"
+  },
+  {
+   "pedido_ref": "P-219",
+   "tipo": "lamina",
+   "producto": "Techopanel TP4",
+   "descripcion": "Local · techo",
+   "cantidad": 30,
+   "unidad": "lámina",
+   "largo_m": 8
+  },
+  {
+   "pedido_ref": "P-219",
+   "tipo": "fijacion",
+   "descripcion": "Fijaciones",
+   "cantidad": 600,
+   "unidad": "unid"
+  },
+  {
+   "pedido_ref": "S-511",
+   "tipo": "material",
+   "producto": "Centrolam SSA",
+   "descripcion": "Centrolam SSA",
+   "cantidad": 1320,
+   "unidad": "m2"
+  },
+  {
+   "pedido_ref": "P-214",
+   "tipo": "material",
+   "producto": "Techopanel TP4",
+   "descripcion": "Techopanel TP4",
+   "cantidad": 640,
+   "unidad": "ml"
+  }
+ ],
+ "items": [
+  {
+   "codigo": "SSA-26",
+   "descripcion": "Centrolam SSA",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Centrolam",
+   "minimo": 100,
+   "maximo": 800,
+   "optimo": 300
+  },
+  {
+   "codigo": "TP4-50",
+   "descripcion": "Techopanel TP4",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 60,
+   "maximo": 500,
+   "optimo": 200
+  },
+  {
+   "codigo": "ANI-50",
+   "descripcion": "Lámina de anime 50 mm",
+   "unidad": "lámina",
+   "tipo": "ensamblado",
+   "planta": "Plasticorp",
+   "minimo": 200,
+   "maximo": 800,
+   "optimo": 450
+  },
+  {
+   "codigo": "TOR-34",
+   "descripcion": "Tornillo autotaladrante 10x3/4",
+   "unidad": "unid",
+   "tipo": "reventa",
+   "planta": "Centrolit",
+   "minimo": 3000,
+   "maximo": 15000,
+   "equivalencias_json": [
+    "Fijaciones"
+   ],
+   "optimo": 8000
+  },
+  {
+   "codigo": "FL-ESQ",
+   "descripcion": "Flashing esquinero 2,40 mts",
+   "unidad": "pza",
+   "tipo": "ensamblado",
+   "planta": "Centrolam",
+   "minimo": 20,
+   "maximo": 120,
+   "optimo": 60
+  },
+  {
+   "codigo": "BOB-26",
+   "descripcion": "Bobina galvalume cal. 26",
+   "unidad": "kg",
+   "tipo": "materia_prima",
+   "planta": "Centrolam",
+   "minimo": 8000,
+   "maximo": 30000,
+   "optimo": 18000
+  },
+  {
+   "codigo": "POL-01",
+   "descripcion": "Poliol",
+   "unidad": "kg",
+   "tipo": "materia_prima",
+   "planta": "Paneles",
+   "minimo": 400,
+   "maximo": 1500,
+   "optimo": 900
+  },
+  {
+   "codigo": "PT-SSA-0-45-MM-SENCILLO",
+   "descripcion": "SSA 0,45 mm (sencillo)",
+   "unidad": "m2",
+   "tipo": "ensamblado",
+   "planta": "Centrolam",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-SSA-0-60-MM-SENCILLO",
+   "descripcion": "SSA 0,60 mm (sencillo)",
+   "unidad": "m2",
+   "tipo": "ensamblado",
+   "planta": "Centrolam",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-CURVO-AR-Y-SS38-0-45-M",
+   "descripcion": "Curvo AR y SS38 0,45 mm",
+   "unidad": "m2",
+   "tipo": "ensamblado",
+   "planta": "Centrolam",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-CURVO-AR-Y-SS-0-60-MM",
+   "descripcion": "Curvo AR y SS 0,60 mm",
+   "unidad": "m2",
+   "tipo": "ensamblado",
+   "planta": "Centrolam",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-AASS-0-45-MM-AISLADO",
+   "descripcion": "AASS 0,45 mm (aislado)",
+   "unidad": "m2",
+   "tipo": "ensamblado",
+   "planta": "Centrolam",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-AASS-0-60-MM-AISLADO",
+   "descripcion": "AASS 0,60 mm (aislado)",
+   "unidad": "m2",
+   "tipo": "ensamblado",
+   "planta": "Centrolam",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-CURVO-AASS38-0-45-MM-A",
+   "descripcion": "Curvo AASS38 0,45 mm (aislado)",
+   "unidad": "m2",
+   "tipo": "ensamblado",
+   "planta": "Centrolam",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-CURVO-AASS38-0-60-MM-A",
+   "descripcion": "Curvo AASS38 0,60 mm (aislado)",
+   "unidad": "m2",
+   "tipo": "ensamblado",
+   "planta": "Centrolam",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-TP4",
+   "descripcion": "TP4",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-TP3",
+   "descripcion": "TP3",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-MAXIPANEL",
+   "descripcion": "Maxipanel",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-MAXIPANEL-65",
+   "descripcion": "Maxipanel 65",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-SUPERPARED-SP50",
+   "descripcion": "Superpared SP50",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-R-97-0-45-MM",
+   "descripcion": "R-97 0,45 mm",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-R-97-CURVO-0-45-MM",
+   "descripcion": "R-97 Curvo 0,45 mm",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-R-97-0-60-MM",
+   "descripcion": "R-97 0,60 mm",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-R-97-CURVO-0-60-MM",
+   "descripcion": "R-97 Curvo 0,60 mm",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-R-97-GALV-NATURAL-0-40",
+   "descripcion": "R-97 Galv. Natural 0,40 mm",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PT-NORAL-ALUMINIO-LISO-0-",
+   "descripcion": "Noral — Aluminio liso 0,6 mm (solape sencillo)",
+   "unidad": "ml",
+   "tipo": "ensamblado",
+   "planta": "Paneles",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "ACE-001",
+   "descripcion": "Acero cal. 26 (0,45 mm) ancho 1200 — clear epoxi (bobina)",
+   "unidad": "kg",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 8000,
+   "optimo": 15000,
+   "maximo": 30000,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "ACE-002",
+   "descripcion": "Acero cal. 26 (0,45 mm) ancho 1100 — clear epoxi (bobina)",
+   "unidad": "kg",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 6000,
+   "optimo": 12000,
+   "maximo": 25000,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "AIS-001",
+   "descripcion": "Lámina de poliestireno dens. 20 ancho 1065 (3,00 m)",
+   "unidad": "unid",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PU-001",
+   "descripcion": "Isocianato (tambor 200 kg)",
+   "unidad": "kg",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 200,
+   "optimo": 400,
+   "maximo": 800,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PU-002",
+   "descripcion": "Poliol (tambor 250 kg)",
+   "unidad": "kg",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 250,
+   "optimo": 500,
+   "maximo": 1000,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "AIS-002",
+   "descripcion": "Lámina de poliestireno dens. 20 ancho 1045 (3,00 m)",
+   "unidad": "unid",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 200,
+   "optimo": 500,
+   "maximo": 1000,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "PER-001",
+   "descripcion": "Trapecio 3,00 m",
+   "unidad": "unid",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 100,
+   "optimo": 300,
+   "maximo": 600,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "ACE-003",
+   "descripcion": "Acero cal. 26 (0,45 mm) ancho 1000 — clear epoxi (bobina)",
+   "unidad": "kg",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "AIS-003",
+   "descripcion": "Lámina de poliestireno dens. 20 ancho 970 (3,00 m)",
+   "unidad": "unid",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "ACE-004",
+   "descripcion": "Acero cal. 26 (0,45 mm) ancho 1200 — blanco RAL 9002 / gris fondo 7035 (bobina)",
+   "unidad": "kg",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "ACE-005",
+   "descripcion": "Acero (bobina)",
+   "unidad": "kg",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "AIS-004",
+   "descripcion": "Poliestireno (aislante)",
+   "unidad": "kg",
+   "tipo": "materia_prima",
+   "planta": "",
+   "minimo": 0,
+   "optimo": 0,
+   "maximo": 0,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "TOR-001",
+   "descripcion": "Tornillo autotaladrante 14x3\"",
+   "unidad": "unid",
+   "tipo": "reventa",
+   "planta": "Paneles",
+   "minimo": 2000,
+   "optimo": 5000,
+   "maximo": 10000,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  },
+  {
+   "codigo": "CAP-001",
+   "descripcion": "Capelote con arandela",
+   "unidad": "unid",
+   "tipo": "reventa",
+   "planta": "Paneles",
+   "minimo": 1000,
+   "optimo": 3000,
+   "maximo": 6000,
+   "merma_pct": 0,
+   "ubicacion": "",
+   "equivalencias_json": null,
+   "version": 1
+  }
+ ],
+ "movimientos": [
+  {
+   "id": "M-1",
+   "fecha": "2026-12-01",
+   "codigo": "SSA-26",
+   "tipo": "inicial",
+   "cantidad": 180,
+   "usuario": "inventario"
+  },
+  {
+   "id": "M-2",
+   "fecha": "2026-12-01",
+   "codigo": "TP4-50",
+   "tipo": "inicial",
+   "cantidad": 40,
+   "usuario": "inventario"
+  },
+  {
+   "id": "M-3",
+   "fecha": "2026-12-01",
+   "codigo": "ANI-50",
+   "tipo": "inicial",
+   "cantidad": 150,
+   "usuario": "inventario"
+  },
+  {
+   "id": "M-4",
+   "fecha": "2026-12-01",
+   "codigo": "TOR-34",
+   "tipo": "inicial",
+   "cantidad": 2600,
+   "usuario": "inventario"
+  },
+  {
+   "id": "M-5",
+   "fecha": "2026-12-01",
+   "codigo": "FL-ESQ",
+   "tipo": "inicial",
+   "cantidad": 60,
+   "usuario": "inventario"
+  },
+  {
+   "id": "M-6",
+   "fecha": "2026-12-01",
+   "codigo": "BOB-26",
+   "tipo": "inicial",
+   "cantidad": 6200,
+   "usuario": "inventario"
+  },
+  {
+   "id": "M-7",
+   "fecha": "2026-12-01",
+   "codigo": "POL-01",
+   "tipo": "inicial",
+   "cantidad": 900,
+   "usuario": "inventario"
+  },
+  {
+   "id": "M-8",
+   "fecha": "2026-12-03",
+   "codigo": "TOR-34",
+   "tipo": "reserva",
+   "cantidad": 1500,
+   "pedido_ref": "S-511",
+   "usuario": "maria"
+  },
+  {
+   "id": "M-9",
+   "fecha": "2026-12-06",
+   "codigo": "BOB-26",
+   "tipo": "salida",
+   "cantidad": 300,
+   "pedido_ref": "",
+   "documento": "",
+   "usuario": "luis",
+   "nota": "",
+   "registrado_en": "2026-12-07"
+  },
+  {
+   "id": "MV-2026-0001",
+   "fecha": "2026-11-02",
+   "codigo": "ACE-001",
+   "tipo": "inicial",
+   "cantidad": 12400,
+   "pedido_ref": "",
+   "documento": "Carga inicial (demo)",
+   "usuario": "demo@centrolit.com.ve",
+   "registrado_en": "2026-11-02T12:00:00.000Z"
+  },
+  {
+   "id": "MV-2026-0002",
+   "fecha": "2026-11-02",
+   "codigo": "ACE-002",
+   "tipo": "inicial",
+   "cantidad": 3800,
+   "pedido_ref": "",
+   "documento": "Carga inicial (demo)",
+   "usuario": "demo@centrolit.com.ve",
+   "registrado_en": "2026-11-02T12:00:00.000Z"
+  },
+  {
+   "id": "MV-2026-0003",
+   "fecha": "2026-11-02",
+   "codigo": "PU-002",
+   "tipo": "inicial",
+   "cantidad": 620,
+   "pedido_ref": "",
+   "documento": "Carga inicial (demo)",
+   "usuario": "demo@centrolit.com.ve",
+   "registrado_en": "2026-11-02T12:00:00.000Z"
+  },
+  {
+   "id": "MV-2026-0004",
+   "fecha": "2026-11-02",
+   "codigo": "PU-001",
+   "tipo": "inicial",
+   "cantidad": 180,
+   "pedido_ref": "",
+   "documento": "Carga inicial (demo)",
+   "usuario": "demo@centrolit.com.ve",
+   "registrado_en": "2026-11-02T12:00:00.000Z"
+  },
+  {
+   "id": "MV-2026-0005",
+   "fecha": "2026-11-02",
+   "codigo": "AIS-002",
+   "tipo": "inicial",
+   "cantidad": 340,
+   "pedido_ref": "",
+   "documento": "Carga inicial (demo)",
+   "usuario": "demo@centrolit.com.ve",
+   "registrado_en": "2026-11-02T12:00:00.000Z"
+  },
+  {
+   "id": "MV-2026-0006",
+   "fecha": "2026-11-02",
+   "codigo": "PER-001",
+   "tipo": "inicial",
+   "cantidad": 220,
+   "pedido_ref": "",
+   "documento": "Carga inicial (demo)",
+   "usuario": "demo@centrolit.com.ve",
+   "registrado_en": "2026-11-02T12:00:00.000Z"
+  },
+  {
+   "id": "MV-2026-0007",
+   "fecha": "2026-11-02",
+   "codigo": "TOR-001",
+   "tipo": "inicial",
+   "cantidad": 4200,
+   "pedido_ref": "",
+   "documento": "Carga inicial (demo)",
+   "usuario": "demo@centrolit.com.ve",
+   "registrado_en": "2026-11-02T12:00:00.000Z"
+  },
+  {
+   "id": "MV-2026-0008",
+   "fecha": "2026-11-02",
+   "codigo": "CAP-001",
+   "tipo": "inicial",
+   "cantidad": 800,
+   "pedido_ref": "",
+   "documento": "Carga inicial (demo)",
+   "usuario": "demo@centrolit.com.ve",
+   "registrado_en": "2026-11-02T12:00:00.000Z"
+  }
+ ],
+ "ordenesProduccion": [
+  {
+   "id": "OP-2026-0041",
+   "fecha": "2026-11-04",
+   "linea": "centrolam",
+   "pedido_ref": "S-511",
+   "cliente": "Constructora Delta, C.A.",
+   "obra": "Galpón · Maturín",
+   "producto": "Centrolam SSA",
+   "largo_m": 10.4,
+   "cantidad_laminas": 84,
+   "metros": 873.6,
+   "fecha_objetivo": "2026-12-09",
+   "estado": "en_proceso",
+   "materiales_ok": "Sí",
+   "creado_por": "luis",
+   "prioridad": 3
+  },
+  {
+   "id": "OP-2026-0042",
+   "fecha": "2026-11-12",
+   "linea": "plasticorp",
+   "pedido_ref": "P-214",
+   "cliente": "Alimentos Andinos, C.A.",
+   "obra": "Cava · Valencia",
+   "producto": "Lámina de anime 100 mm",
+   "tipo_panel": "Techopanel TP4",
+   "largo_m": 8,
+   "ancho_m": 1.15,
+   "espesor_mm": 100,
+   "cantidad_laminas": 80,
+   "fecha_objetivo": "2026-12-10",
+   "estado": "pendiente",
+   "materiales_ok": "Sí",
+   "creado_por": "carlos",
+   "prioridad": 4
+  },
+  {
+   "id": "OP-2026-0043",
+   "fecha": "2026-11-12",
+   "linea": "paneles",
+   "pedido_ref": "P-214",
+   "cliente": "Alimentos Andinos, C.A.",
+   "obra": "Cava · Valencia",
+   "producto": "Techopanel TP4",
+   "tipo_panel": "Techopanel TP4",
+   "largo_m": 8,
+   "ancho_m": 1,
+   "espesor_mm": 100,
+   "cantidad_laminas": 80,
+   "metros": 640,
+   "fecha_objetivo": "2026-12-14",
+   "estado": "pendiente",
+   "materiales_ok": "Sí",
+   "creado_por": "carlos",
+   "prioridad": 7
+  },
+  {
+   "id": "OP-2026-0044",
+   "fecha": "2026-11-26",
+   "linea": "centrolam",
+   "pedido_ref": "S-516",
+   "cliente": "Colegio San Ejemplo",
+   "obra": "Cancha · Maracay",
+   "producto": "Centrolam SSA",
+   "largo_m": 12,
+   "cantidad_laminas": 60,
+   "metros": 720,
+   "fecha_objetivo": "2026-12-11",
+   "estado": "pendiente",
+   "materiales_ok": "",
+   "creado_por": "luis",
+   "prioridad": 5
+  },
+  {
+   "id": "OP-2026-0045",
+   "fecha": "2026-12-02",
+   "linea": "paneles",
+   "pedido_ref": "P-219",
+   "cliente": "Farmacias del Centro",
+   "obra": "Local · Puerto Cabello",
+   "producto": "Techopanel TP4",
+   "tipo_panel": "Techopanel TP4",
+   "largo_m": 8,
+   "cantidad_laminas": 30,
+   "metros": 240,
+   "fecha_objetivo": "2026-12-18",
+   "estado": "pendiente",
+   "materiales_ok": "No",
+   "creado_por": "carlos",
+   "nota": "Falta poliol",
+   "prioridad": 8
+  },
+  {
+   "id": "OP-2026-0038",
+   "fecha": "2026-10-01",
+   "linea": "centrolam",
+   "pedido_ref": "S-498",
+   "cliente": "Logística Oriente, C.A.",
+   "obra": "Depósito · Barcelona",
+   "producto": "Centrolam R-97",
+   "largo_m": 9,
+   "cantidad_laminas": 120,
+   "metros": 1080,
+   "fecha_objetivo": "2026-10-15",
+   "fecha_real": "2026-10-14",
+   "estado": "entregada",
+   "materiales_ok": "Sí",
+   "creado_por": "luis",
+   "prioridad": 1
+  },
+  {
+   "id": "OP-2026-0039",
+   "fecha": "2026-10-20",
+   "linea": "paneles",
+   "pedido_ref": "P-205",
+   "cliente": "Hotel Costa",
+   "obra": "Hotel · Tucacas",
+   "producto": "Superpared SP50",
+   "largo_m": 3,
+   "cantidad_laminas": 200,
+   "metros": 600,
+   "fecha_objetivo": "2026-11-05",
+   "fecha_real": "2026-11-09",
+   "estado": "entregada",
+   "materiales_ok": "Sí",
+   "creado_por": "carlos",
+   "prioridad": 2
+  },
+  {
+   "id": "OP-2026-0046",
+   "fecha": "2026-12-01",
+   "linea": "plasticorp_moldeados",
+   "pedido_ref": "V-077",
+   "cliente": "Quincallería La Estrella",
+   "obra": "Temporada navideña",
+   "producto": "Renos de anime",
+   "molde": "MOL-RENO",
+   "cantidad_laminas": 600,
+   "fecha_objetivo": "2026-12-12",
+   "estado": "en_proceso",
+   "materiales_ok": "Sí",
+   "creado_por": "plasticorp",
+   "prioridad": 6
+  }
+ ],
+ "registros": [
+  {
+   "id": "R-1",
+   "fecha": "2026-12-01",
+   "linea": "centrolam",
+   "op_id": "OP-2026-0041",
+   "horas": 6,
+   "cantidad_laminas": 25,
+   "metros": 260,
+   "operador": "luis",
+   "registrado_en": "2026-12-01"
+  },
+  {
+   "id": "R-2",
+   "fecha": "2026-12-02",
+   "linea": "centrolam",
+   "op_id": "OP-2026-0041",
+   "horas": 5,
+   "cantidad_laminas": 21,
+   "metros": 218,
+   "operador": "luis",
+   "registrado_en": "2026-12-02"
+  },
+  {
+   "id": "R-3",
+   "fecha": "2026-12-03",
+   "linea": "centrolam",
+   "op_id": "OP-2026-0041",
+   "horas": 3,
+   "cantidad_laminas": 12,
+   "metros": 125,
+   "operador": "luis",
+   "registrado_en": "2026-12-07",
+   "nota": "Corte de luz"
+  },
+  {
+   "id": "R-4",
+   "fecha": "2026-11-03",
+   "linea": "paneles",
+   "op_id": "OP-2026-0039",
+   "horas": 7,
+   "cantidad_laminas": 70,
+   "metros": 210,
+   "operador": "carlos",
+   "registrado_en": "2026-11-03"
+  },
+  {
+   "id": "R-5",
+   "fecha": "2026-11-04",
+   "linea": "paneles",
+   "op_id": "OP-2026-0039",
+   "horas": 8,
+   "cantidad_laminas": 80,
+   "metros": 240,
+   "operador": "carlos",
+   "registrado_en": "2026-11-04"
+  },
+  {
+   "id": "R-6",
+   "fecha": "2026-11-05",
+   "linea": "plasticorp",
+   "op_id": "OP-2026-0039",
+   "horas": 6,
+   "cantidad_laminas": 150,
+   "metros": 0,
+   "operador": "plasticorp",
+   "registrado_en": "2026-11-05"
+  },
+  {
+   "id": "R-7",
+   "fecha": "2026-12-07",
+   "linea": "plasticorp_moldeados",
+   "op_id": "OP-2026-0046",
+   "horas": 6,
+   "cantidad_laminas": 240,
+   "metros": 0,
+   "operador": "plasticorp",
+   "registrado_en": "2026-12-07"
+  }
+ ],
+ "capacidad": [
+  {
+   "fecha": "2026-12-09",
+   "linea": "centrolam",
+   "horas": 4,
+   "motivo": "Racionamiento eléctrico anunciado",
+   "usuario": "luis"
+  },
+  {
+   "fecha": "2026-12-10",
+   "linea": "paneles",
+   "horas": 5,
+   "motivo": "Racionamiento eléctrico",
+   "usuario": "carlos"
+  }
+ ],
+ "obras": [
+  {
+   "id": "OB-2026-0021",
+   "pedido_ref": "S-511",
+   "cliente": "Constructora Delta, C.A.",
+   "obra": "Galpón · Maturín",
+   "cuadrilla": "Cuadrilla Oriente",
+   "supervisor": "Rafael",
+   "comercial": "maria",
+   "fecha_entrega_material": "2026-12-10",
+   "fecha_inicio": "",
+   "dias_estimados": 12,
+   "fecha_requerida": "2026-12-28",
+   "riesgos_json": [
+    {
+     "nivel": "alto",
+     "texto": "Trabajo en altura a 9 m: líneas de vida y arnés"
+    }
+   ],
+   "calidad_json": [],
+   "estado": "en_curso"
+  },
+  {
+   "id": "OB-2026-0018",
+   "pedido_ref": "S-498",
+   "cliente": "Logística Oriente, C.A.",
+   "obra": "Depósito · Barcelona",
+   "cuadrilla": "Cuadrilla Oriente",
+   "supervisor": "Rafael",
+   "comercial": "alberto",
+   "fecha_entrega_material": "2026-10-15",
+   "fecha_inicio": "2026-10-19",
+   "dias_estimados": 10,
+   "fecha_requerida": "2026-11-02",
+   "fecha_fin": "2026-10-30",
+   "riesgos_json": [],
+   "calidad_json": [],
+   "estado": "terminada"
+  },
+  {
+   "id": "OB-2026-0016",
+   "pedido_ref": "P-205",
+   "cliente": "Hotel Costa",
+   "obra": "Hotel · Tucacas",
+   "cuadrilla": "Cuadrilla Centro",
+   "supervisor": "Rafael",
+   "comercial": "violeta",
+   "fecha_entrega_material": "2026-11-09",
+   "fecha_inicio": "2026-11-10",
+   "dias_estimados": 6,
+   "fecha_requerida": "2026-11-16",
+   "fecha_fin": "2026-11-21",
+   "riesgos_json": [
+    {
+     "nivel": "medio",
+     "texto": "Andamios en fachada"
+    }
+   ],
+   "calidad_json": [
+    {
+     "texto": "Junta de panel abierta en esquina"
+    }
+   ],
+   "estado": "terminada"
+  }
+ ],
+ "valuacion": {
+  "id": "VAL-2026-0007",
+  "obra_id": "OB-2026-0018",
+  "pedido_ref": "S-498",
+  "numero": 1,
+  "fecha": "2026-11-02",
+  "estado": "en_revision",
+  "revision_json": {
+   "alberto": {
+    "decision": "aprobar",
+    "comentario": "",
+    "fecha": "2026-11-03"
+   }
+  },
+  "partidas": [
+   {
+    "seccion": "Techo depósito a dos aguas",
+    "descripcion": "M2 suministro Centrolam R-97",
+    "presupuestada": 980,
+    "ejecutadas": [
+     980
+    ],
+    "precio": 15.5,
+    "detalle": ""
+   },
+   {
+    "seccion": "Techo depósito a dos aguas",
+    "descripcion": "Pzas de 2,40 mts sistema de cumbreras",
+    "presupuestada": 22,
+    "ejecutadas": [
+     22
+    ],
+    "precio": 26
+   },
+   {
+    "seccion": "Techo depósito a dos aguas",
+    "descripcion": "Tornillos autorroscantes 10x3/4 con arandela",
+    "presupuestada": 1400,
+    "ejecutadas": [
+     1520
+    ],
+    "precio": 0.45,
+    "detalle": "Adicional por cambio de correas"
+   },
+   {
+    "seccion": "Fletes y montajes",
+    "descripcion": "Flete a Barcelona en gandola",
+    "presupuestada": 1,
+    "ejecutadas": [
+     1
+    ],
+    "precio": 1500
+   },
+   {
+    "seccion": "Fletes y montajes",
+    "descripcion": "M2 montaje de techo",
+    "presupuestada": 980,
+    "ejecutadas": [
+     980
+    ],
+    "precio": 8
+   }
+  ],
+  "anticipos": [
+   {
+    "monto": 11000
+   }
+  ]
+ },
+ "incidencias": [
+  {
+   "id": "NC-2026-0031",
+   "fecha": "2026-11-18",
+   "tipo": "interna_instalacion",
+   "pedido_ref": "P-205",
+   "obra_id": "OB-2026-0016",
+   "cliente": "Hotel Costa",
+   "obra": "Hotel · Tucacas",
+   "producto": "Superpared SP50",
+   "planta": "Paneles",
+   "cuadrilla": "Cuadrilla Centro",
+   "descripcion": "Junta de panel abierta en esquina; hubo que desmontar 3 paneles",
+   "severidad": "media",
+   "impacto_usd": 420,
+   "causa_raiz": "Flashing esquinero cortado corto",
+   "accion_correctiva": "Plantilla de corte en obra",
+   "responsable": "Rafael",
+   "estado": "cerrada",
+   "eficacia": "Sin repetición en 2 obras",
+   "cerrada_en": "2026-11-28",
+   "creado_por": "rafael",
+   "causa": "corte"
+  },
+  {
+   "id": "NC-2026-0033",
+   "fecha": "2026-12-02",
+   "tipo": "interna_produccion",
+   "op_id": "OP-2026-0041",
+   "pedido_ref": "S-511",
+   "cliente": "Constructora Delta, C.A.",
+   "producto": "Centrolam SSA",
+   "planta": "Centrolam",
+   "proveedor": "Acesco",
+   "equipo": "CL-01",
+   "descripcion": "Bobina con variación de espesor; 6 láminas a segunda",
+   "severidad": "media",
+   "impacto_usd": 310,
+   "responsable": "Gerente de Paneles (ejemplo)",
+   "fecha_compromiso": "2026-12-06",
+   "estado": "analisis",
+   "creado_por": "luis",
+   "causa": "materia_prima"
+  },
+  {
+   "id": "NC-2026-0034",
+   "fecha": "2026-12-04",
+   "tipo": "interna_produccion",
+   "op_id": "OP-2026-0041",
+   "pedido_ref": "S-511",
+   "producto": "Centrolam SSA",
+   "planta": "Centrolam",
+   "equipo": "CL-01",
+   "descripcion": "Corte fuera de medida (+8 mm) en 4 láminas",
+   "severidad": "baja",
+   "impacto_usd": 90,
+   "responsable": "Gerente de Paneles (ejemplo)",
+   "estado": "abierta",
+   "creado_por": "luis",
+   "causa": "corte"
+  },
+  {
+   "id": "NC-2026-0035",
+   "fecha": "2026-12-05",
+   "tipo": "externa_postventa",
+   "pedido_ref": "",
+   "cliente": "Comercial La Esquina",
+   "producto": "Lámina R-97",
+   "planta": "Centrolam",
+   "descripcion": "Cliente reporta goteo en un solape tras lluvias (obra de 2024, sin pedido en el sistema)",
+   "severidad": "alta",
+   "impacto_usd": 650,
+   "responsable": "Director General (ejemplo)",
+   "fecha_compromiso": "2026-12-12",
+   "estado": "abierta",
+   "creado_por": "maria",
+   "causa": "instalacion"
+  },
+  {
+   "id": "NC-2026-0029",
+   "fecha": "2026-11-06",
+   "tipo": "interna_inventario",
+   "pedido_ref": "P-205",
+   "producto": "Superpared SP50",
+   "planta": "Paneles",
+   "proveedor": "Proveedor de poliol",
+   "descripcion": "Conteo físico de poliol 120 kg menor que el sistema",
+   "severidad": "baja",
+   "impacto_usd": 180,
+   "causa_raiz": "Consumo no registrado en el parte",
+   "eficacia": "Parte digital obligatorio",
+   "estado": "cerrada",
+   "cerrada_en": "2026-11-12",
+   "responsable": "Gerente de Centrolam (ejemplo)",
+   "creado_por": "carlos",
+   "causa": "carga_descarga"
+  },
+  {
+   "id": "NC-2026-0036",
+   "fecha": "2026-12-07",
+   "tipo": "interna_produccion",
+   "op_id": "OP-2026-0046",
+   "pedido_ref": "V-077",
+   "cliente": "Quincallería La Estrella",
+   "producto": "Renos de anime",
+   "planta": "Plasticorp",
+   "equipo": "MOL-RENO",
+   "causa": "equipo",
+   "descripcion": "Molde de renos con rebaba en la cornamenta: 40 piezas a segunda",
+   "severidad": "baja",
+   "impacto_usd": 60,
+   "responsable": "Operador Plasticorp",
+   "estado": "abierta",
+   "creado_por": "plasticorp"
+  },
+  {
+   "id": "NC-2026-0030",
+   "fecha": "2026-11-10",
+   "tipo": "interna_inventario",
+   "pedido_ref": "S-498",
+   "cliente": "Logística Oriente, C.A.",
+   "producto": "Centrolam R-97",
+   "planta": "Centrolam",
+   "causa": "pintura_color",
+   "descripcion": "Láminas pintadas en blanco, el pedido era gris",
+   "severidad": "media",
+   "impacto_usd": 240,
+   "causa_raiz": "Orden de producción sin color",
+   "eficacia": "Color obligatorio en la orden",
+   "estado": "cerrada",
+   "cerrada_en": "2026-11-14",
+   "responsable": "Gerente de Paneles (ejemplo)",
+   "creado_por": "luis"
+  },
+  {
+   "id": "NC-2026-0032",
+   "fecha": "2026-11-25",
+   "tipo": "interna_inventario",
+   "pedido_ref": "P-214",
+   "cliente": "Alimentos Andinos, C.A.",
+   "producto": "Poliol",
+   "planta": "Paneles",
+   "proveedor": "Químicos del Centro",
+   "causa": "compra_erronea",
+   "descripcion": "Se compró poliol de otra densidad",
+   "severidad": "media",
+   "impacto_usd": 380,
+   "responsable": "Gerente de Centrolam (ejemplo)",
+   "estado": "accion",
+   "creado_por": "carlos"
+  }
+ ],
+ "equipos": [
+  {
+   "codigo": "CL-01",
+   "nombre": "Laminadora Negra",
+   "planta": "Centrolam",
+   "linea": "centrolam",
+   "operacion": "automatica",
+   "criticidad": "alta",
+   "fecha_alta": "2026-09-01"
+  },
+  {
+   "codigo": "CL-02",
+   "nombre": "Laminadora Roja",
+   "planta": "Centrolam",
+   "linea": "centrolam",
+   "operacion": "semiautomatica",
+   "criticidad": "alta",
+   "fecha_alta": "2026-09-01"
+  },
+  {
+   "codigo": "CL-03",
+   "nombre": "Laminadora Azul",
+   "planta": "Centrolam",
+   "linea": "centrolam",
+   "operacion": "semiautomatica",
+   "criticidad": "media",
+   "fecha_alta": "2026-09-01"
+  },
+  {
+   "codigo": "CL-04",
+   "nombre": "Laminadora Knudson STX",
+   "planta": "Centrolam",
+   "linea": "centrolam",
+   "operacion": "automatica",
+   "criticidad": "alta",
+   "fecha_alta": "2026-09-01"
+  },
+  {
+   "codigo": "PN-01",
+   "nombre": "Línea de paneles [por confirmar]",
+   "planta": "Paneles",
+   "linea": "paneles",
+   "operacion": "semiautomatica",
+   "criticidad": "alta",
+   "fecha_alta": "2026-09-01"
+  },
+  {
+   "codigo": "PC-01",
+   "nombre": "Cortadora de bloques de anime [por confirmar]",
+   "planta": "Plasticorp",
+   "linea": "plasticorp",
+   "operacion": "manual",
+   "criticidad": "media",
+   "fecha_alta": "2026-09-01"
+  },
+  {
+   "codigo": "PC-02",
+   "nombre": "Moldeadora de láminas de anime [por confirmar]",
+   "planta": "Plasticorp",
+   "linea": "plasticorp",
+   "operacion": "semiautomatica",
+   "criticidad": "alta",
+   "fecha_alta": "2026-09-01"
+  },
+  {
+   "codigo": "PC-03",
+   "nombre": "Moldeadora de productos minoristas [por confirmar]",
+   "planta": "Plasticorp",
+   "linea": "plasticorp_moldeados",
+   "operacion": "semiautomatica",
+   "criticidad": "media",
+   "fecha_alta": "2026-09-01"
+  },
+  {
+   "codigo": "MOL-BOLA-10",
+   "nombre": "Molde bolas Ø 10 cm",
+   "planta": "Plasticorp",
+   "linea": "plasticorp_moldeados",
+   "operacion": "molde",
+   "criticidad": "baja",
+   "fecha_alta": "2026-09-01",
+   "equipo_padre": "PC-03"
+  },
+  {
+   "codigo": "MOL-RENO",
+   "nombre": "Molde de renos",
+   "planta": "Plasticorp",
+   "linea": "plasticorp_moldeados",
+   "operacion": "molde",
+   "criticidad": "media",
+   "fecha_alta": "2026-09-01",
+   "equipo_padre": "PC-03"
+  },
+  {
+   "codigo": "MOL-TRINEO",
+   "nombre": "Molde de trineos",
+   "planta": "Plasticorp",
+   "linea": "plasticorp_moldeados",
+   "operacion": "molde",
+   "criticidad": "baja",
+   "fecha_alta": "2026-09-01",
+   "equipo_padre": "PC-03"
+  }
+ ],
+ "ordenesMant": [
+  {
+   "id": "OT-2026-0010",
+   "equipo": "CL-01",
+   "tipo": "mensual",
+   "fecha_programada": "2026-11-05",
+   "fecha_realizada": "2026-11-05",
+   "tecnico": "Mateo",
+   "horas_parada": 3,
+   "estado": "hecha",
+   "motivo": "preventivo",
+   "siguiente_paso": "estandar"
+  },
+  {
+   "id": "OT-2026-0011",
+   "equipo": "CL-02",
+   "tipo": "mensual",
+   "fecha_programada": "2026-11-06",
+   "fecha_realizada": "2026-11-10",
+   "tecnico": "Mateo",
+   "horas_parada": 2,
+   "estado": "hecha"
+  },
+  {
+   "id": "OT-2026-0012",
+   "equipo": "PN-01",
+   "tipo": "correctivo",
+   "fecha_programada": "2026-11-20",
+   "fecha_realizada": "2026-11-20",
+   "tecnico": "Mateo",
+   "horas_parada": 6,
+   "hallazgos": "Fuga en cilindro",
+   "estado": "hecha",
+   "motivo": "averia",
+   "naturaleza": "mecanica",
+   "impacto_usd": 420,
+   "siguiente_paso": "cambio_pieza"
+  },
+  {
+   "id": "OT-2026-0013",
+   "equipo": "CL-01",
+   "tipo": "correctivo",
+   "motivo": "emergencia",
+   "naturaleza": "electrica",
+   "fecha_programada": "2026-12-03",
+   "fecha_realizada": "2026-12-03",
+   "tecnico": "Mateo",
+   "horas_parada": 2,
+   "hallazgos": "Fusible del tablero principal quemado tras un corte de luz",
+   "impacto_usd": 85,
+   "siguiente_paso": "estandar",
+   "estado": "hecha"
+  },
+  {
+   "id": "OT-2026-0014",
+   "equipo": "MOL-RENO",
+   "tipo": "correctivo",
+   "motivo": "averia",
+   "naturaleza": "humana",
+   "fecha_programada": "2026-12-07",
+   "fecha_realizada": "2026-12-07",
+   "tecnico": "Mateo",
+   "horas_parada": 1,
+   "hallazgos": "Rebaba por limpieza incompleta del molde entre ciclos",
+   "impacto_usd": 60,
+   "siguiente_paso": "formacion",
+   "estado": "hecha"
+  }
+ ],
+ "encuestas": [
+  {
+   "id": "E-1",
+   "pedido_ref": "S-498",
+   "cliente": "Logística Oriente, C.A.",
+   "fecha_envio": "2026-10-31",
+   "fecha_respuesta": "2026-11-02",
+   "nps": 9,
+   "resena_google": "Sí"
+  },
+  {
+   "id": "E-2",
+   "pedido_ref": "P-205",
+   "cliente": "Hotel Costa",
+   "fecha_envio": "2026-11-22",
+   "fecha_respuesta": "2026-11-25",
+   "nps": 7,
+   "resena_google": "No"
+  },
+  {
+   "id": "E-3",
+   "pedido_ref": "S-480",
+   "cliente": "Metalmecánica Sur",
+   "fecha_envio": "2026-11-25",
+   "fecha_respuesta": "",
+   "nps": ""
+  }
+ ],
+ "entregas": [
+  {
+   "pedido_ref": "S-498",
+   "cliente": "Logística Oriente, C.A.",
+   "comercial": "alberto",
+   "fecha_entrega": "2026-10-30",
+   "contacto": "Ing. Pérez"
+  },
+  {
+   "pedido_ref": "P-205",
+   "cliente": "Hotel Costa",
+   "comercial": "violeta",
+   "fecha_entrega": "2026-11-21"
+  },
+  {
+   "pedido_ref": "S-470",
+   "cliente": "Agropecuaria Llanos",
+   "comercial": "maria",
+   "fecha_entrega": "2026-09-08",
+   "contacto": "Sr. Rangel"
+  }
+ ],
+ "seguimientos": [
+  {
+   "id": "SG-1",
+   "tipo": "valoracion",
+   "pedido_ref": "S-498",
+   "cliente": "Logística Oriente, C.A.",
+   "comercial": "alberto",
+   "fecha_debida": "2026-10-30",
+   "fecha_hecha": "2026-10-31"
+  },
+  {
+   "id": "SG-2",
+   "tipo": "valoracion",
+   "pedido_ref": "P-205",
+   "cliente": "Hotel Costa",
+   "comercial": "violeta",
+   "fecha_debida": "2026-11-21",
+   "fecha_hecha": "2026-11-22"
+  }
+ ],
+ "leads": [
+  {
+   "id": "L-1",
+   "fecha": "2026-11-03",
+   "canal": "web",
+   "empresa": "Inversiones Norte",
+   "nombre": "Ana Díaz",
+   "telefono": "0414-1234567",
+   "correo": "ana@ejemplo.com",
+   "interes": "Galpón 1.200 m²",
+   "comercial": "maria",
+   "calificacion": "cualificado",
+   "oferta_ref": "CTL-2026-0098",
+   "creado_por": "maria",
+   "estado_ve": "Lara"
+  },
+  {
+   "id": "L-2",
+   "fecha": "2026-11-09",
+   "canal": "instagram",
+   "empresa": "",
+   "nombre": "José",
+   "telefono": "0424 7654321",
+   "correo": "",
+   "interes": "Techo casa",
+   "comercial": "maria",
+   "calificacion": "no_cualificado",
+   "creado_por": "maria",
+   "estado_ve": "Distrito Capital"
+  },
+  {
+   "id": "L-3",
+   "fecha": "2026-11-15",
+   "canal": "whatsapp",
+   "empresa": "Agro Lara",
+   "nombre": "Pedro Gil",
+   "telefono": "0416-5550000",
+   "correo": "pedro@agrolara",
+   "interes": "Paneles cava",
+   "comercial": "alberto",
+   "calificacion": "no_contesta",
+   "creado_por": "alberto",
+   "estado_ve": "Lara"
+  },
+  {
+   "id": "L-4",
+   "fecha": "2026-11-20",
+   "canal": "google_ads",
+   "empresa": "Distribuidora Este",
+   "nombre": "Luisa M.",
+   "telefono": "1234",
+   "correo": "luisa@",
+   "interes": "Cotización",
+   "comercial": "maria",
+   "calificacion": "invalido",
+   "creado_por": "maria",
+   "estado_ve": "Carabobo"
+  },
+  {
+   "id": "L-5",
+   "fecha": "2026-12-01",
+   "canal": "google_ads",
+   "empresa": "Plásticos Unidos",
+   "nombre": "Carla R.",
+   "telefono": "0412-3332211",
+   "correo": "carla@ejemplo.com",
+   "interes": "Nave 2.000 m²",
+   "comercial": "alberto",
+   "calificacion": "cualificado",
+   "oferta_ref": "CTL-2026-0104",
+   "pedido_ref": "S-520",
+   "creado_por": "alberto",
+   "estado_ve": "Zulia"
+  },
+  {
+   "id": "L-6",
+   "fecha": "2026-12-03",
+   "canal": "referido",
+   "empresa": "Colegio Los Pinos",
+   "nombre": "Dir. Méndez",
+   "telefono": "0241-8112233",
+   "correo": "",
+   "interes": "Cancha",
+   "comercial": "maria",
+   "calificacion": "sin_revisar",
+   "creado_por": "maria",
+   "estado_ve": "Carabobo"
+  },
+  {
+   "id": "L-7",
+   "fecha": "2026-12-05",
+   "canal": "web",
+   "empresa": "Hielo Polar",
+   "nombre": "R. Suárez",
+   "telefono": "0414-9998877",
+   "correo": "rs@ejemplo.com",
+   "interes": "Cava",
+   "comercial": "maria",
+   "calificacion": "sin_revisar",
+   "creado_por": "maria",
+   "estado_ve": "Aragua"
+  }
+ ],
+ "metricas": [
+  {
+   "mes": "2026-11",
+   "canal": "instagram",
+   "seguidores": 4180,
+   "alcance": 21000
+  },
+  {
+   "mes": "2026-12",
+   "canal": "instagram",
+   "seguidores": 4310,
+   "alcance": 24500
+  },
+  {
+   "mes": "2026-11",
+   "canal": "google_ads",
+   "inversion_ads_usd": 150,
+   "clics_ads": 210
+  },
+  {
+   "mes": "2026-12",
+   "canal": "google_ads",
+   "inversion_ads_usd": 80,
+   "clics_ads": 96
+  },
+  {
+   "mes": "2026-10",
+   "canal": "web",
+   "cuenta": "centrolit",
+   "origen": "ga4",
+   "ejemplo": true,
+   "leido_en": "2026-10-28",
+   "sesiones_web": 520,
+   "usuarios_web": 385,
+   "formularios_web": 11,
+   "fuente_organico": 239,
+   "fuente_directo": 114,
+   "fuente_redes": 104,
+   "fuente_pagado": 0,
+   "fuente_referido": 63,
+   "clics_busqueda": 213,
+   "impresiones_busqueda": 5720,
+   "posicion_seo": 18.4
+  },
+  {
+   "mes": "2026-10",
+   "canal": "web",
+   "cuenta": "centrolam",
+   "sesiones_web": 210
+  },
+  {
+   "mes": "2026-10",
+   "canal": "web",
+   "cuenta": "plasticorp",
+   "sesiones_web": 80
+  },
+  {
+   "mes": "2026-11",
+   "canal": "web",
+   "cuenta": "centrolit",
+   "origen": "ga4",
+   "ejemplo": true,
+   "leido_en": "2026-11-28",
+   "sesiones_web": 640,
+   "usuarios_web": 474,
+   "formularios_web": 14,
+   "fuente_organico": 294,
+   "fuente_directo": 141,
+   "fuente_redes": 128,
+   "fuente_pagado": 0,
+   "fuente_referido": 77,
+   "clics_busqueda": 262,
+   "impresiones_busqueda": 7040,
+   "posicion_seo": 15.2
+  },
+  {
+   "mes": "2026-11",
+   "canal": "web",
+   "cuenta": "centrolam",
+   "sesiones_web": 260
+  },
+  {
+   "mes": "2026-11",
+   "canal": "web",
+   "cuenta": "plasticorp",
+   "sesiones_web": 95
+  },
+  {
+   "mes": "2026-12",
+   "canal": "web",
+   "cuenta": "centrolit",
+   "origen": "ga4",
+   "ejemplo": true,
+   "leido_en": "2026-12-07",
+   "sesiones_web": 410,
+   "usuarios_web": 303,
+   "formularios_web": 9,
+   "fuente_organico": 189,
+   "fuente_directo": 90,
+   "fuente_redes": 82,
+   "fuente_pagado": 0,
+   "fuente_referido": 49,
+   "clics_busqueda": 168,
+   "impresiones_busqueda": 4510,
+   "posicion_seo": 14.1
+  },
+  {
+   "mes": "2026-12",
+   "canal": "web",
+   "cuenta": "centrolam",
+   "sesiones_web": 180
+  },
+  {
+   "mes": "2026-12",
+   "canal": "web",
+   "cuenta": "plasticorp",
+   "sesiones_web": 70
+  },
+  {
+   "semana": "2026-S45",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "grupocentrolit",
+   "seguidores": 4180,
+   "alcance": 4780,
+   "interacciones": 150,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S46",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "grupocentrolit",
+   "seguidores": 4192,
+   "alcance": 3111,
+   "interacciones": 187,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S47",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "grupocentrolit",
+   "seguidores": 4204,
+   "alcance": 3842,
+   "interacciones": 224,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S48",
+   "mes": "2026-12",
+   "canal": "instagram",
+   "cuenta": "grupocentrolit",
+   "seguidores": 4216,
+   "alcance": 4573,
+   "interacciones": 121,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S49",
+   "mes": "2026-12",
+   "canal": "instagram",
+   "cuenta": "grupocentrolit",
+   "seguidores": 4228,
+   "alcance": 5304,
+   "interacciones": 158,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S45",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "centrolam_ca",
+   "seguidores": 2650,
+   "alcance": 3250,
+   "interacciones": 180,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S46",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "centrolam_ca",
+   "seguidores": 2668,
+   "alcance": 3981,
+   "interacciones": 217,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S47",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "centrolam_ca",
+   "seguidores": 2686,
+   "alcance": 4712,
+   "interacciones": 114,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S48",
+   "mes": "2026-12",
+   "canal": "instagram",
+   "cuenta": "centrolam_ca",
+   "seguidores": 2704,
+   "alcance": 3043,
+   "interacciones": 151,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S49",
+   "mes": "2026-12",
+   "canal": "instagram",
+   "cuenta": "centrolam_ca",
+   "seguidores": 2722,
+   "alcance": 3774,
+   "interacciones": 188,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S45",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "centrolitoriente",
+   "seguidores": 1310,
+   "alcance": 4310,
+   "interacciones": 135,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S46",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "centrolitoriente",
+   "seguidores": 1319,
+   "alcance": 5041,
+   "interacciones": 172,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S47",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "centrolitoriente",
+   "seguidores": 1328,
+   "alcance": 3372,
+   "interacciones": 209,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S48",
+   "mes": "2026-12",
+   "canal": "instagram",
+   "cuenta": "centrolitoriente",
+   "seguidores": 1337,
+   "alcance": 4103,
+   "interacciones": 106,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S49",
+   "mes": "2026-12",
+   "canal": "instagram",
+   "cuenta": "centrolitoriente",
+   "seguidores": 1346,
+   "alcance": 4834,
+   "interacciones": 143,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S45",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "plasticorp.ca",
+   "seguidores": 980,
+   "alcance": 3980,
+   "interacciones": 215,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S46",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "plasticorp.ca",
+   "seguidores": 1005,
+   "alcance": 4711,
+   "interacciones": 112,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S47",
+   "mes": "2026-11",
+   "canal": "instagram",
+   "cuenta": "plasticorp.ca",
+   "seguidores": 1030,
+   "alcance": 3042,
+   "interacciones": 149,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S48",
+   "mes": "2026-12",
+   "canal": "instagram",
+   "cuenta": "plasticorp.ca",
+   "seguidores": 1055,
+   "alcance": 3773,
+   "interacciones": 186,
+   "publicaciones": 3
+  },
+  {
+   "semana": "2026-S49",
+   "mes": "2026-12",
+   "canal": "instagram",
+   "cuenta": "plasticorp.ca",
+   "seguidores": 1080,
+   "alcance": 4504,
+   "interacciones": 223,
+   "publicaciones": 3
+  }
+ ],
+ "configProduccion": {
+  "centrolam": 55,
+  "paneles": 30,
+  "plasticorp": 22,
+  "plasticorp_moldeados": 45
+ },
+ "usuarios": [
+  {
+   "id": "alberto",
+   "nombre": "Director General (ejemplo)",
+   "correo": "alberto@ejemplo.com",
+   "perfil": "direccion",
+   "activo": "Sí"
+  },
+  {
+   "id": "violeta",
+   "nombre": "Directora Comercial (ejemplo)",
+   "correo": "violeta@ejemplo.com",
+   "perfil": "direccion",
+   "activo": "Sí"
+  },
+  {
+   "id": "maria",
+   "nombre": "Vendedora (ejemplo)",
+   "correo": "maria@ejemplo.com",
+   "perfil": "ventas",
+   "activo": "Sí"
+  },
+  {
+   "id": "luis",
+   "nombre": "Gerente de Paneles (ejemplo)",
+   "correo": "luis@ejemplo.com",
+   "perfil": "planta",
+   "activo": "Sí",
+   "kpis_json": [
+    "retrasos",
+    "metros",
+    "laminas",
+    "horas"
+   ]
+  },
+  {
+   "id": "carlos",
+   "nombre": "Gerente de Centrolam (ejemplo)",
+   "correo": "carlos@ejemplo.com",
+   "perfil": "planta",
+   "activo": "Sí"
+  },
+  {
+   "id": "rafael",
+   "nombre": "Rafael (supervisor de obras, ejemplo)",
+   "correo": "rafael@ejemplo.com",
+   "perfil": "obras",
+   "activo": "Sí"
+  },
+  {
+   "id": "inventario",
+   "nombre": "Responsable de Inventario (ejemplo)",
+   "correo": "inventario@ejemplo.com",
+   "perfil": "inventario",
+   "activo": "Sí"
+  },
+  {
+   "id": "mateo",
+   "nombre": "Técnico de Mantenimiento (ejemplo)",
+   "correo": "mateo@ejemplo.com",
+   "perfil": "mantenimiento",
+   "activo": "Sí"
+  },
+  {
+   "id": "it",
+   "nombre": "Soporte IT (ejemplo)",
+   "correo": "it@ejemplo.com",
+   "perfil": "it",
+   "activo": "Sí"
+  },
+  {
+   "id": "plasticorp",
+   "nombre": "Operador Plasticorp (ejemplo)",
+   "correo": "plasticorp@ejemplo.com",
+   "perfil": "planta",
+   "activo": "Sí",
+   "areas_json": [
+    "flujo",
+    "produccion",
+    "calidad"
+   ]
+  }
+ ],
+ "clientes": [
+  {
+   "id": "CL-001",
+   "nombre": "Constructora Delta, C.A.",
+   "tipologia": "constructora",
+   "clave": "Sí",
+   "contacto": "Ing. Morales",
+   "telefono": "0414-1112233",
+   "correo": "compras@ejemplo.com",
+   "ciudad": "Maturín",
+   "comercial": "maria"
+  },
+  {
+   "id": "CL-002",
+   "nombre": "Alimentos Andinos, C.A.",
+   "tipologia": "alimentaria",
+   "clave": "Sí",
+   "contacto": "Lic. Rivas",
+   "correo": "proyectos@ejemplo.com",
+   "ciudad": "Valencia",
+   "comercial": "alberto"
+  },
+  {
+   "id": "CL-003",
+   "nombre": "Colegio San Ejemplo",
+   "tipologia": "educativa",
+   "clave": "",
+   "contacto": "Dir. Pérez",
+   "ciudad": "Maracay",
+   "comercial": "maria",
+   "recomendado_por": "Arq. Laura Méndez (prescriptora)"
+  },
+  {
+   "id": "CL-004",
+   "nombre": "Farmacias del Centro",
+   "tipologia": "comercio",
+   "clave": "",
+   "ciudad": "Puerto Cabello",
+   "comercial": "violeta"
+  },
+  {
+   "id": "CL-005",
+   "nombre": "Logística Oriente, C.A.",
+   "tipologia": "industria",
+   "clave": "",
+   "ciudad": "Barcelona",
+   "comercial": "alberto",
+   "recomendado_por": "Constructora Delta, C.A."
+  },
+  {
+   "id": "CL-006",
+   "nombre": "Agropecuaria Llanos",
+   "tipologia": "agropecuario",
+   "clave": "",
+   "ciudad": "Calabozo",
+   "comercial": "maria"
+  },
+  {
+   "id": "CL-007",
+   "nombre": "Inversiones Norte",
+   "tipologia": "contratista",
+   "clave": "",
+   "ciudad": "Barquisimeto",
+   "comercial": "maria"
+  },
+  {
+   "id": "CL-008",
+   "nombre": "Arq. Laura Méndez",
+   "tipologia": "arquitecto",
+   "clave": "Sí",
+   "ciudad": "Valencia",
+   "comercial": "alberto"
+  },
+  {
+   "id": "CL-009",
+   "nombre": "Petroquímica del Oriente (ejemplo)",
+   "tipologia": "petroquimica",
+   "clave": "",
+   "ciudad": "Barcelona",
+   "estado_ve": "Anzoátegui",
+   "comercial": "alberto"
+  }
+ ],
+ "ofertas": [
+  {
+   "id": "CTL-2026-0071",
+   "fecha": "2026-09-02",
+   "cliente_id": "CL-005",
+   "cliente": "Logística Oriente, C.A.",
+   "comercial": "alberto",
+   "monto_usd": 22400,
+   "estado": "ganada",
+   "motivo": "plazo_fabricacion",
+   "pedido_ref": "S-498",
+   "fecha_cierre": "2026-09-15",
+   "categoria": "",
+   "costo_usd": 15800,
+   "tipo_proyecto": "obra_nueva",
+   "estado_ve": "Anzoátegui"
+  },
+  {
+   "id": "CTL-2026-0088",
+   "fecha": "2026-10-20",
+   "cliente_id": "CL-001",
+   "cliente": "Constructora Delta, C.A.",
+   "comercial": "maria",
+   "monto_usd": 48148.15,
+   "estado": "ganada",
+   "motivo": "diseno",
+   "pedido_ref": "S-511",
+   "fecha_cierre": "2026-11-03",
+   "categoria": "",
+   "costo_usd": 34200,
+   "tipo_proyecto": "obra_nueva",
+   "estado_ve": "Monagas"
+  },
+  {
+   "id": "CTL-2026-0091",
+   "fecha": "2026-10-28",
+   "cliente_id": "CL-002",
+   "cliente": "Alimentos Andinos, C.A.",
+   "comercial": "alberto",
+   "monto_usd": 31200,
+   "estado": "ganada",
+   "motivo": "asesoria",
+   "pedido_ref": "P-214",
+   "fecha_cierre": "2026-11-10",
+   "categoria": "",
+   "costo_usd": 22600,
+   "tipo_proyecto": "reemplazo",
+   "estado_ve": "Carabobo"
+  },
+  {
+   "id": "CTL-2026-0093",
+   "fecha": "2026-11-02",
+   "cliente_id": "CL-007",
+   "cliente": "Inversiones Norte",
+   "comercial": "maria",
+   "monto_usd": 41000,
+   "estado": "perdida",
+   "motivo": "competidor",
+   "competidor": "Competidor A (ejemplo)",
+   "categoria": "plasticorp",
+   "costo_usd": "",
+   "tipo_proyecto": "obra_nueva",
+   "estado_ve": "Lara"
+  },
+  {
+   "id": "CTL-2026-0095",
+   "fecha": "2026-11-15",
+   "cliente_id": "CL-003",
+   "cliente": "Colegio San Ejemplo",
+   "comercial": "maria",
+   "monto_usd": 12850,
+   "estado": "ganada",
+   "motivo": "precio",
+   "pedido_ref": "S-516",
+   "fecha_cierre": "2026-11-24",
+   "categoria": "",
+   "costo_usd": 9100,
+   "tipo_proyecto": "reemplazo_asbesto",
+   "estado_ve": "Aragua"
+  },
+  {
+   "id": "CTL-2026-0097",
+   "fecha": "2026-11-18",
+   "cliente_id": "",
+   "cliente": "Hielo Polar (lead)",
+   "comercial": "maria",
+   "monto_usd": 18500,
+   "estado": "perdida",
+   "motivo": "plazo_fabricacion",
+   "categoria": "centrolam",
+   "costo_usd": "",
+   "tipo_proyecto": "reemplazo",
+   "estado_ve": "Zulia"
+  },
+  {
+   "id": "CTL-2026-0099",
+   "fecha": "2026-11-21",
+   "cliente_id": "",
+   "cliente": "Galpones del Sur",
+   "comercial": "alberto",
+   "monto_usd": 56000,
+   "estado": "perdida",
+   "motivo": "certificaciones",
+   "categoria": "paneles",
+   "costo_usd": "",
+   "tipo_proyecto": "obra_nueva",
+   "estado_ve": "Zulia"
+  },
+  {
+   "id": "CTL-2026-0102",
+   "fecha": "2026-11-26",
+   "cliente_id": "CL-004",
+   "cliente": "Farmacias del Centro",
+   "comercial": "violeta",
+   "monto_usd": 9600,
+   "estado": "ganada",
+   "motivo": "disponibilidad",
+   "pedido_ref": "P-219",
+   "fecha_cierre": "2026-12-01",
+   "categoria": "varios",
+   "costo_usd": 6900,
+   "tipo_proyecto": "reemplazo",
+   "estado_ve": "Carabobo"
+  },
+  {
+   "id": "CTL-2026-0104",
+   "fecha": "2026-12-02",
+   "cliente_id": "",
+   "cliente": "Plásticos Unidos",
+   "comercial": "alberto",
+   "monto_usd": 33000,
+   "estado": "abierta",
+   "categoria": "paneles",
+   "costo_usd": 24100,
+   "tipo_proyecto": "",
+   "estado_ve": "Carabobo",
+   "ciudad": "Valencia",
+   "obra": "Nave de almacenaje",
+   "incluye_montaje": "No",
+   "lineas_json": [
+    {
+     "tipo": "material",
+     "producto": "Techopanel TP4",
+     "descripcion": "Techopanel TP4",
+     "cantidad": 260,
+     "unidad": "ml"
+    },
+    {
+     "tipo": "fijacion",
+     "descripcion": "Fijaciones",
+     "cantidad": 900,
+     "unidad": "unid"
+    },
+    {
+     "tipo": "flashing",
+     "codigo": "FL-ESQ",
+     "descripcion": "Flashing esquinero 2,40 mts",
+     "cantidad": 18,
+     "unidad": "pza"
+    }
+   ]
+  },
+  {
+   "id": "CTL-2026-0105",
+   "fecha": "2026-12-04",
+   "cliente_id": "CL-008",
+   "cliente": "Arq. Laura Méndez",
+   "comercial": "alberto",
+   "monto_usd": 14200,
+   "estado": "abierta",
+   "categoria": "centrolam",
+   "costo_usd": 10300,
+   "tipo_proyecto": "",
+   "estado_ve": "Carabobo"
+  },
+  {
+   "id": "CTL-2026-0106",
+   "fecha": "2026-12-05",
+   "cliente_id": "",
+   "cliente": "Comercial Caribe",
+   "comercial": "maria",
+   "monto_usd": 7600,
+   "estado": "perdida",
+   "motivo": "competidor",
+   "competidor": "Competidor B (ejemplo)",
+   "categoria": "centrolam",
+   "costo_usd": "",
+   "tipo_proyecto": "reemplazo_asbesto",
+   "estado_ve": "Distrito Capital"
+  }
+ ],
+ "contactos": [
+  {
+   "id": "CT-1",
+   "fecha": "2026-11-28",
+   "cliente_id": "CL-002",
+   "canal": "llamada",
+   "comercial": "alberto",
+   "resumen": "Seguimiento de la cava"
+  },
+  {
+   "id": "CT-2",
+   "fecha": "2026-08-10",
+   "cliente_id": "CL-008",
+   "canal": "visita",
+   "comercial": "alberto",
+   "resumen": "Presentación de paneles"
+  }
+ ],
+ "correos": [
+  {
+   "de": "compras@ejemplo.com",
+   "para": "maria@centrolit",
+   "fecha": "2026-12-03",
+   "asunto": "Re: entrega S-511"
+  },
+  {
+   "de": "alberto@centrolit",
+   "para": "proyectos@ejemplo.com",
+   "fecha": "2026-12-01",
+   "asunto": "Planos de la cava"
+  }
+ ],
+ "proveedores": [
+  {
+   "id": "PV-001",
+   "nombre": "Acesco",
+   "productos_json": [
+    "bobinas"
+   ],
+   "contacto": "Ventas industriales",
+   "telefono": "",
+   "correo": "",
+   "ciudad": "Valencia",
+   "condiciones_pago": "Contado",
+   "plazo_entrega_dias": 10,
+   "calificacion": ""
+  },
+  {
+   "id": "PV-002",
+   "nombre": "Químicos del Centro",
+   "productos_json": [
+    "quimicos"
+   ],
+   "contacto": "",
+   "ciudad": "Maracay",
+   "condiciones_pago": "50 % anticipo",
+   "plazo_entrega_dias": 7
+  },
+  {
+   "id": "PV-003",
+   "nombre": "Tornillería Industrial",
+   "productos_json": [
+    "fijaciones"
+   ],
+   "ciudad": "Valencia",
+   "condiciones_pago": "Crédito 15 días",
+   "plazo_entrega_dias": 3
+  },
+  {
+   "id": "PV-004",
+   "nombre": "Transporte Centro Oriente",
+   "productos_json": [
+    "transporte"
+   ],
+   "ciudad": "Valencia",
+   "condiciones_pago": "Contado",
+   "plazo_entrega_dias": 2
+  },
+  {
+   "id": "PV-005",
+   "nombre": "Perlas EPS (ejemplo)",
+   "productos_json": [
+    "eps"
+   ],
+   "ciudad": "La Victoria",
+   "condiciones_pago": "Contado",
+   "plazo_entrega_dias": 15
+  }
+ ],
+ "ordenesCompra": [
+  {
+   "id": "OC-2026-0012",
+   "fecha": "2026-11-01",
+   "codigo": "BOB-26",
+   "descripcion": "Bobina galvalume cal. 26",
+   "cantidad": 12000,
+   "unidad": "kg",
+   "proveedor": "Acesco",
+   "fecha_requerida": "2026-11-10",
+   "fecha_recibida": "2026-11-15",
+   "estado": "recibida"
+  },
+  {
+   "id": "OC-2026-0013",
+   "fecha": "2026-11-05",
+   "codigo": "TOR-34",
+   "descripcion": "Tornillo autotaladrante 10x3/4",
+   "cantidad": 10000,
+   "unidad": "unid",
+   "proveedor": "Tornillería Industrial",
+   "fecha_requerida": "2026-11-08",
+   "fecha_recibida": "2026-11-08",
+   "estado": "recibida"
+  },
+  {
+   "id": "OC-2026-0014",
+   "fecha": "2026-11-20",
+   "codigo": "POL-01",
+   "descripcion": "Poliol",
+   "cantidad": 800,
+   "unidad": "kg",
+   "proveedor": "Químicos del Centro",
+   "fecha_requerida": "2026-11-27",
+   "fecha_recibida": "2026-12-04",
+   "estado": "recibida"
+  },
+  {
+   "id": "OC-2026-0015",
+   "fecha": "2026-11-28",
+   "codigo": "BOB-26",
+   "descripcion": "Bobina galvalume cal. 26",
+   "cantidad": 6000,
+   "unidad": "kg",
+   "pedido_ref": "S-511",
+   "proveedor": "Acesco",
+   "fecha_requerida": "2026-12-05",
+   "fecha_prometida": "2026-12-07",
+   "enviada_en": "2026-11-28",
+   "enviada_por": "inventario",
+   "estado": "enviada",
+   "creado_por": "sistema"
+  },
+  {
+   "id": "OC-2026-0016",
+   "fecha": "2026-12-08",
+   "codigo": "POL-01",
+   "descripcion": "Poliol",
+   "cantidad": 600,
+   "unidad": "kg",
+   "pedido_ref": "",
+   "proveedor": "Químicos del Centro",
+   "fecha_requerida": "2026-12-18",
+   "estado": "por_aprobar",
+   "creado_por": "sistema"
+  },
+  {
+   "id": "OC-2026-0001",
+   "fecha": "2026-11-05",
+   "codigo": "PU-001",
+   "descripcion": "Isocianato (tambor 200 kg)",
+   "cantidad": 400,
+   "unidad": "kg",
+   "pedido_ref": "",
+   "proveedor": "Proveedor Ejemplo, C.A.",
+   "fecha_requerida": "2026-11-20",
+   "fecha_prometida": "2026-11-18",
+   "recibido": 0,
+   "estado": "enviada",
+   "creado_por": "demo@centrolit.com.ve",
+   "version": 1
+  }
+ ],
+ "conteos": [
+  {
+   "id": "CT-2026-0004",
+   "fecha": "2026-12-05",
+   "codigo": "TOR-34",
+   "cantidad_contada": 2480,
+   "contado_por": "inventario",
+   "testigo": "luis",
+   "nota": "Conteo cíclico semanal"
+  },
+  {
+   "id": "CT-2026-0005",
+   "fecha": "2026-12-05",
+   "codigo": "FL-ESQ",
+   "cantidad_contada": 60,
+   "contado_por": "inventario",
+   "testigo": "inventario"
+  }
+ ],
+ "conexionesMkt": {
+  "centrolit": {
+   "ga4": "123456789 (ejemplo)",
+   "gsc": "sc-domain:centrolit.com.ve"
+  }
+ },
+ "actividades": [
+  {
+   "id": "AC-1",
+   "fecha": "2026-03-18",
+   "tipo": "feria",
+   "tema": "Expo Construcción",
+   "lugar": "Caracas",
+   "asistentes": "",
+   "leads": 14
+  },
+  {
+   "id": "AC-2",
+   "fecha": "2026-06-10",
+   "tipo": "taller",
+   "tema": "Cubiertas standing seam: cuándo y cómo especificarlas",
+   "lugar": "Colegio de Ingenieros, Valencia",
+   "publico": "ingeniero",
+   "asistentes": 32,
+   "leads": 5
+  },
+  {
+   "id": "AC-3",
+   "fecha": "2026-09-22",
+   "tipo": "taller",
+   "tema": "Paneles termoacústicos en proyectos comerciales",
+   "lugar": "Universidad de Carabobo",
+   "publico": "estudiante",
+   "asistentes": 60,
+   "leads": 2
+  },
+  {
+   "id": "AC-4",
+   "fecha": "2026-11-12",
+   "tipo": "taller",
+   "tema": "Techo metálico vs. losa de concreto",
+   "lugar": "Oficina de arquitectos, Valencia",
+   "publico": "arquitecto",
+   "asistentes": 14,
+   "leads": 4
+  },
+  {
+   "id": "AC-5",
+   "fecha": "2026-12-10",
+   "tipo": "feria",
+   "tema": "Feria Industrial de Oriente",
+   "lugar": "Barcelona",
+   "asistentes": "",
+   "leads": ""
+  }
+ ],
+ "estacionesEsperadas": [
+  "PC-DIR-01",
+  "PC-DIR-02",
+  "PC-VEN-01",
+  "PC-ADM-01",
+  "PC-ADM-02",
+  "PC-CTL-PLANTA",
+  "PC-PAN-PLANTA",
+  "PC-PLC-PLANTA",
+  "PC-INV-01",
+  "LAPTOP-OBRAS"
+ ],
+ "estaciones": [
+  {
+   "equipo": "PC-DIR-01",
+   "usuario": "alberto",
+   "fecha": "2026-12-07",
+   "antivirus": "Activo",
+   "firmas_dias": 1,
+   "actualizaciones_pendientes": 0,
+   "disco_libre_pct": 54
+  },
+  {
+   "equipo": "PC-DIR-02",
+   "usuario": "violeta",
+   "fecha": "2026-12-07",
+   "antivirus": "Activo",
+   "firmas_dias": 1,
+   "actualizaciones_pendientes": 2,
+   "disco_libre_pct": 38
+  },
+  {
+   "equipo": "PC-VEN-01",
+   "usuario": "maria",
+   "fecha": "2026-12-07",
+   "antivirus": "Activo",
+   "firmas_dias": 2,
+   "actualizaciones_pendientes": 0,
+   "disco_libre_pct": 22,
+   "usb_json": [
+    "SanDisk 64 GB"
+   ]
+  },
+  {
+   "equipo": "PC-ADM-01",
+   "usuario": "administracion",
+   "fecha": "2026-12-07",
+   "antivirus": "Activo",
+   "firmas_dias": 1,
+   "actualizaciones_pendientes": 0,
+   "disco_libre_pct": 61
+  },
+  {
+   "equipo": "PC-ADM-02",
+   "usuario": "administracion",
+   "fecha": "2026-12-06",
+   "antivirus": "Desactivado",
+   "firmas_dias": 19,
+   "actualizaciones_pendientes": 7,
+   "disco_libre_pct": 8
+  },
+  {
+   "equipo": "PC-CTL-PLANTA",
+   "usuario": "luis",
+   "fecha": "2026-12-07",
+   "antivirus": "Activo",
+   "firmas_dias": 3,
+   "actualizaciones_pendientes": 1,
+   "disco_libre_pct": 45,
+   "software_nuevo_json": [
+    "AnyDesk"
+   ]
+  },
+  {
+   "equipo": "PC-PAN-PLANTA",
+   "usuario": "carlos",
+   "fecha": "2026-11-22",
+   "antivirus": "Activo",
+   "firmas_dias": 4,
+   "actualizaciones_pendientes": 0,
+   "disco_libre_pct": 50
+  },
+  {
+   "equipo": "PC-INV-01",
+   "usuario": "inventario",
+   "fecha": "2026-12-07",
+   "antivirus": "Activo",
+   "firmas_dias": 1,
+   "actualizaciones_pendientes": 0,
+   "disco_libre_pct": 70
+  }
+ ],
+ "kpiSemanales": [
+  {
+   "semana": "2026-S45",
+   "cerrado_en": "2026-11-06T22:00:00.000Z",
+   "area": "produccion",
+   "kpi": "metros",
+   "valor": 820,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S45",
+   "cerrado_en": "2026-11-06T22:00:00.000Z",
+   "area": "produccion",
+   "kpi": "retrasos",
+   "valor": 1,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S45",
+   "cerrado_en": "2026-11-06T22:00:00.000Z",
+   "area": "calidad",
+   "kpi": "incidencias",
+   "valor": 1,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S45",
+   "cerrado_en": "2026-11-06T22:00:00.000Z",
+   "area": "calidad",
+   "kpi": "impactoUsd",
+   "valor": 180,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S45",
+   "cerrado_en": "2026-11-06T22:00:00.000Z",
+   "area": "ventas",
+   "kpi": "ofertas",
+   "valor": 2,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S45",
+   "cerrado_en": "2026-11-06T22:00:00.000Z",
+   "area": "ventas",
+   "kpi": "ganadoUsd",
+   "valor": 0,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S45",
+   "cerrado_en": "2026-11-06T22:00:00.000Z",
+   "area": "marketing",
+   "kpi": "leads",
+   "valor": 1,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S45",
+   "cerrado_en": "2026-11-06T22:00:00.000Z",
+   "area": "instalacion",
+   "kpi": "obrasEnCurso",
+   "valor": 2,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S46",
+   "cerrado_en": "2026-11-13T22:00:00.000Z",
+   "area": "produccion",
+   "kpi": "metros",
+   "valor": 760,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S46",
+   "cerrado_en": "2026-11-13T22:00:00.000Z",
+   "area": "produccion",
+   "kpi": "retrasos",
+   "valor": 2,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S46",
+   "cerrado_en": "2026-11-13T22:00:00.000Z",
+   "area": "calidad",
+   "kpi": "incidencias",
+   "valor": 2,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S46",
+   "cerrado_en": "2026-11-13T22:00:00.000Z",
+   "area": "calidad",
+   "kpi": "impactoUsd",
+   "valor": 420,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S46",
+   "cerrado_en": "2026-11-13T22:00:00.000Z",
+   "area": "ventas",
+   "kpi": "ofertas",
+   "valor": 3,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S46",
+   "cerrado_en": "2026-11-13T22:00:00.000Z",
+   "area": "ventas",
+   "kpi": "ganadoUsd",
+   "valor": 31200,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S46",
+   "cerrado_en": "2026-11-13T22:00:00.000Z",
+   "area": "marketing",
+   "kpi": "leads",
+   "valor": 2,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S46",
+   "cerrado_en": "2026-11-13T22:00:00.000Z",
+   "area": "instalacion",
+   "kpi": "obrasEnCurso",
+   "valor": 2,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S47",
+   "cerrado_en": "2026-11-20T22:00:00.000Z",
+   "area": "produccion",
+   "kpi": "metros",
+   "valor": 910,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S47",
+   "cerrado_en": "2026-11-20T22:00:00.000Z",
+   "area": "produccion",
+   "kpi": "retrasos",
+   "valor": 1,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S47",
+   "cerrado_en": "2026-11-20T22:00:00.000Z",
+   "area": "calidad",
+   "kpi": "incidencias",
+   "valor": 0,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S47",
+   "cerrado_en": "2026-11-20T22:00:00.000Z",
+   "area": "calidad",
+   "kpi": "impactoUsd",
+   "valor": 0,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S47",
+   "cerrado_en": "2026-11-20T22:00:00.000Z",
+   "area": "ventas",
+   "kpi": "ofertas",
+   "valor": 1,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S47",
+   "cerrado_en": "2026-11-20T22:00:00.000Z",
+   "area": "ventas",
+   "kpi": "ganadoUsd",
+   "valor": 0,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S47",
+   "cerrado_en": "2026-11-20T22:00:00.000Z",
+   "area": "marketing",
+   "kpi": "leads",
+   "valor": 1,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S47",
+   "cerrado_en": "2026-11-20T22:00:00.000Z",
+   "area": "instalacion",
+   "kpi": "obrasEnCurso",
+   "valor": 1,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S48",
+   "cerrado_en": "2026-11-27T22:00:00.000Z",
+   "area": "produccion",
+   "kpi": "metros",
+   "valor": 640,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S48",
+   "cerrado_en": "2026-11-27T22:00:00.000Z",
+   "area": "produccion",
+   "kpi": "retrasos",
+   "valor": 2,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S48",
+   "cerrado_en": "2026-11-27T22:00:00.000Z",
+   "area": "calidad",
+   "kpi": "incidencias",
+   "valor": 3,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S48",
+   "cerrado_en": "2026-11-27T22:00:00.000Z",
+   "area": "calidad",
+   "kpi": "impactoUsd",
+   "valor": 690,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S48",
+   "cerrado_en": "2026-11-27T22:00:00.000Z",
+   "area": "ventas",
+   "kpi": "ofertas",
+   "valor": 4,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S48",
+   "cerrado_en": "2026-11-27T22:00:00.000Z",
+   "area": "ventas",
+   "kpi": "ganadoUsd",
+   "valor": 12850,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S48",
+   "cerrado_en": "2026-11-27T22:00:00.000Z",
+   "area": "marketing",
+   "kpi": "leads",
+   "valor": 1,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S48",
+   "cerrado_en": "2026-11-27T22:00:00.000Z",
+   "area": "instalacion",
+   "kpi": "obrasEnCurso",
+   "valor": 1,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S49",
+   "cerrado_en": "2026-12-04T22:00:00.000Z",
+   "area": "produccion",
+   "kpi": "metros",
+   "valor": 700,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S49",
+   "cerrado_en": "2026-12-04T22:00:00.000Z",
+   "area": "produccion",
+   "kpi": "retrasos",
+   "valor": 1,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S49",
+   "cerrado_en": "2026-12-04T22:00:00.000Z",
+   "area": "calidad",
+   "kpi": "incidencias",
+   "valor": 2,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S49",
+   "cerrado_en": "2026-12-04T22:00:00.000Z",
+   "area": "calidad",
+   "kpi": "impactoUsd",
+   "valor": 400,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S49",
+   "cerrado_en": "2026-12-04T22:00:00.000Z",
+   "area": "ventas",
+   "kpi": "ofertas",
+   "valor": 2,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S49",
+   "cerrado_en": "2026-12-04T22:00:00.000Z",
+   "area": "ventas",
+   "kpi": "ganadoUsd",
+   "valor": 9600,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S49",
+   "cerrado_en": "2026-12-04T22:00:00.000Z",
+   "area": "marketing",
+   "kpi": "leads",
+   "valor": 2,
+   "cerrado_por": "sistema"
+  },
+  {
+   "semana": "2026-S49",
+   "cerrado_en": "2026-12-04T22:00:00.000Z",
+   "area": "instalacion",
+   "kpi": "obrasEnCurso",
+   "valor": 1,
+   "cerrado_por": "sistema"
+  }
+ ],
+ "registro": [],
+ "partesObra": [
+  {
+   "id": "PO-2026-0001",
+   "obra_id": "OB-2026-0021",
+   "fecha": "2026-12-07",
+   "personas": 6,
+   "horas": 8,
+   "m2_dia": 110,
+   "avance": "Montaje de correas eje A-C y primeras láminas",
+   "incidencias": "",
+   "material_faltante": "",
+   "origen": "movil",
+   "registrado_por": "rafael"
+  }
+ ],
+ "planos": [
+  {
+   "id": "PL-2026-0001",
+   "fecha": "2026-12-05",
+   "cliente": "Hacienda La Ceiba (ejemplo)",
+   "oferta_ref": "",
+   "tipo_edificio": "agro",
+   "archivos_json": [
+    "foto-galpon-existente.jpg"
+   ],
+   "estado": "por_revisar",
+   "responsable": "carlos"
+  }
+ ],
+ "personal": [
+  {
+   "id": "alberto",
+   "nombre": "Director General (ejemplo)",
+   "rol": "direccion",
+   "funcion": "Director técnico comercial",
+   "area": "Dirección",
+   "fecha_ingreso": "",
+   "horario": ""
+  },
+  {
+   "id": "violeta",
+   "nombre": "Directora Comercial (ejemplo)",
+   "rol": "direccion",
+   "funcion": "Directora gerente",
+   "area": "Dirección",
+   "fecha_ingreso": "",
+   "horario": ""
+  },
+  {
+   "id": "maria",
+   "nombre": "Vendedora (ejemplo)",
+   "rol": "coordinacion_ventas",
+   "funcion": "Coordinadora de ventas",
+   "area": "Centrolit",
+   "fecha_ingreso": "",
+   "horario": ""
+  },
+  {
+   "id": "luis",
+   "nombre": "Gerente de Paneles (ejemplo)",
+   "rol": "gerente_planta",
+   "funcion": "Gerente de planta",
+   "area": "Centrolam",
+   "fecha_ingreso": "",
+   "horario": ""
+  },
+  {
+   "id": "carlos",
+   "nombre": "Gerente de Centrolam (ejemplo)",
+   "rol": "gerente_planta",
+   "funcion": "Gerente de planta",
+   "area": "Paneles",
+   "fecha_ingreso": "",
+   "horario": ""
+  },
+  {
+   "id": "rafael",
+   "nombre": "Rafael (supervisor de obras, ejemplo)",
+   "rol": "supervisor",
+   "area": "Obras",
+   "fecha_ingreso": "2019-03-11",
+   "horario": "L–S 7:00–16:00",
+   "tarifa_hora_usd": 6
+  },
+  {
+   "id": "p-jose",
+   "nombre": "José Rondón (ejemplo)",
+   "rol": "techador",
+   "area": "Obras",
+   "fecha_ingreso": "2021-06-01",
+   "horario": "L–S 7:00–16:00",
+   "tarifa_hora_usd": 4
+  },
+  {
+   "id": "p-ana",
+   "nombre": "Ana Silva (ejemplo)",
+   "rol": "techador",
+   "area": "Obras",
+   "fecha_ingreso": "2023-02-13",
+   "horario": "L–S 7:00–16:00",
+   "tarifa_hora_usd": 4
+  },
+  {
+   "id": "p-luisa",
+   "nombre": "Luisa Mora (ejemplo)",
+   "rol": "ayudante",
+   "area": "Obras",
+   "fecha_ingreso": "2026-09-07",
+   "horario": "L–S 7:00–16:00",
+   "tarifa_hora_usd": 3
+  },
+  {
+   "id": "p-pedro",
+   "nombre": "Pedro Vargas (ejemplo)",
+   "rol": "operador",
+   "area": "Centrolam",
+   "fecha_ingreso": "2018-01-15",
+   "horario": "L–V 6:00–14:00",
+   "tarifa_hora_usd": 4.5
+  },
+  {
+   "id": "p-nuevo",
+   "nombre": "Carlos Peña (ejemplo)",
+   "rol": "ayudante",
+   "area": "Paneles",
+   "fecha_ingreso": "2026-12-01",
+   "horario": "L–V 7:00–15:00",
+   "tarifa_hora_usd": ""
+  }
+ ],
+ "asignaciones": [
+  {
+   "id": "AS-2026-0001",
+   "obra_id": "OB-2026-0018",
+   "persona_id": "p-jose",
+   "rol": "techador",
+   "desde": "2026-10-01",
+   "hasta": "2026-10-28"
+  },
+  {
+   "id": "AS-2026-0002",
+   "obra_id": "OB-2026-0021",
+   "persona_id": "rafael",
+   "rol": "supervisor",
+   "desde": "2026-12-01"
+  },
+  {
+   "id": "AS-2026-0003",
+   "obra_id": "OB-2026-0021",
+   "persona_id": "p-jose",
+   "rol": "techador",
+   "desde": "2026-12-01"
+  },
+  {
+   "id": "AS-2026-0004",
+   "obra_id": "OB-2026-0021",
+   "persona_id": "p-ana",
+   "rol": "techador",
+   "desde": "2026-12-01"
+  },
+  {
+   "id": "AS-2026-0005",
+   "obra_id": "OB-2026-0021",
+   "persona_id": "p-luisa",
+   "rol": "ayudante",
+   "desde": "2026-12-03"
+  }
+ ],
+ "horas": [
+  {
+   "id": "HR-2026-12-01-rafael",
+   "fecha": "2026-12-01",
+   "persona_id": "rafael",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-01-p-jose",
+   "fecha": "2026-12-01",
+   "persona_id": "p-jose",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-01-p-ana",
+   "fecha": "2026-12-01",
+   "persona_id": "p-ana",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-01-p-pedro",
+   "fecha": "2026-12-01",
+   "persona_id": "p-pedro",
+   "proyecto": "Planta",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-02-rafael",
+   "fecha": "2026-12-02",
+   "persona_id": "rafael",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-02-p-jose",
+   "fecha": "2026-12-02",
+   "persona_id": "p-jose",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-02-p-ana",
+   "fecha": "2026-12-02",
+   "persona_id": "p-ana",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-02-p-pedro",
+   "fecha": "2026-12-02",
+   "persona_id": "p-pedro",
+   "proyecto": "Planta",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-03-rafael",
+   "fecha": "2026-12-03",
+   "persona_id": "rafael",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-03-p-jose",
+   "fecha": "2026-12-03",
+   "persona_id": "p-jose",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-03-p-ana",
+   "fecha": "2026-12-03",
+   "persona_id": "p-ana",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-03-p-luisa",
+   "fecha": "2026-12-03",
+   "persona_id": "p-luisa",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-03-p-pedro",
+   "fecha": "2026-12-03",
+   "persona_id": "p-pedro",
+   "proyecto": "Planta",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-04-rafael",
+   "fecha": "2026-12-04",
+   "persona_id": "rafael",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-04-p-jose",
+   "fecha": "2026-12-04",
+   "persona_id": "p-jose",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-04-p-ana",
+   "fecha": "2026-12-04",
+   "persona_id": "p-ana",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-04-p-luisa",
+   "fecha": "2026-12-04",
+   "persona_id": "p-luisa",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-04-p-pedro",
+   "fecha": "2026-12-04",
+   "persona_id": "p-pedro",
+   "proyecto": "Planta",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-07-rafael",
+   "fecha": "2026-12-07",
+   "persona_id": "rafael",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-07-p-jose",
+   "fecha": "2026-12-07",
+   "persona_id": "p-jose",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 2
+  },
+  {
+   "id": "HR-2026-12-07-p-ana",
+   "fecha": "2026-12-07",
+   "persona_id": "p-ana",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 2
+  },
+  {
+   "id": "HR-2026-12-07-p-luisa",
+   "fecha": "2026-12-07",
+   "persona_id": "p-luisa",
+   "proyecto": "OB-2026-0021",
+   "horas": 8,
+   "horas_extra": 2
+  },
+  {
+   "id": "HR-2026-12-07-p-pedro",
+   "fecha": "2026-12-07",
+   "persona_id": "p-pedro",
+   "proyecto": "Planta",
+   "horas": 8,
+   "horas_extra": 0
+  },
+  {
+   "id": "HR-2026-12-05-p-nuevo",
+   "fecha": "2026-12-05",
+   "persona_id": "p-nuevo",
+   "proyecto": "Planta",
+   "horas": 6,
+   "horas_extra": 0
+  }
+ ],
+ "cobros": [
+  {
+   "pedido_ref": "S-516",
+   "fecha": "2026-12-02",
+   "monto_usd": 6425
+  },
+  {
+   "pedido_ref": "P-219",
+   "fecha": "2026-12-04",
+   "monto_usd": 4800
+  },
+  {
+   "pedido_ref": "S-511",
+   "fecha": "2026-12-01",
+   "monto_usd": 24074
+  },
+  {
+   "pedido_ref": "P-214",
+   "fecha": "2026-11-25",
+   "monto_usd": 15600
+  }
+ ],
+ "rrhhConfig": {
+  "recargo_extra_pct": 50,
+  "reglas": {
+   "maria": {
+    "pct": 2,
+    "bono_pct": 0.5,
+    "umbral_conversion": 40
+   },
+   "alberto": {
+    "pct": 1.5,
+    "bono_pct": 0,
+    "umbral_conversion": 0
+   },
+   "violeta": {
+    "pct": 1.5,
+    "bono_pct": 0,
+    "umbral_conversion": 0
+   }
+  }
+ },
+ "recordatoriosHechos": [
+  {
+   "recordatorio_id": "seg-plantas",
+   "fecha": "2026-12-02",
+   "responsable": "mateo",
+   "nota": "Arranque OK, 60 % de gasoil"
+  },
+  {
+   "recordatorio_id": "seg-almacenes",
+   "fecha": "2026-11-20",
+   "responsable": "inventario",
+   "nota": "Extintor del pasillo 2 vence en enero"
+  },
+  {
+   "recordatorio_id": "seg-plagas",
+   "fecha": "2026-10-01",
+   "responsable": "inventario",
+   "nota": "Fumigación general",
+   "evidencia": "Certificado 3321"
+  },
+  {
+   "recordatorio_id": "nor-aportes",
+   "fecha": "2026-11-30",
+   "responsable": "violeta",
+   "nota": "Declarados"
+  },
+  {
+   "recordatorio_id": "for-ia-datos",
+   "fecha": "2026-09-15",
+   "responsable": "alberto",
+   "nota": "Charla de 1 hora"
+  }
+ ],
+ "recordatoriosPV": [
+  {
+   "id": "RP-2026-0001",
+   "fecha": "2026-12-08",
+   "cliente": "Hotel Costa",
+   "pedido_ref": "P-205",
+   "motivo": "Llamar para revisar la canal tras las lluvias",
+   "responsable": "maria",
+   "estado": "pendiente"
+  }
+ ],
+ "obrasSeguridad": [],
+ "recordatoriosExtra": [],
+ "avisos": [],
+ "config": [],
+ "etiquetas": []
+}

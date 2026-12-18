@@ -80,19 +80,22 @@ const Produccion = (() => {
     const nPend = partesRes && partesRes.ok ? partesRes.data.filter((x) => x.estado === 'enviado').length : 0;
     container.innerHTML = `<div class="chips-ped prod-subtabs" role="tablist">
         <button type="button" class="chip-ped" data-sub="partes" aria-pressed="${subvista === 'partes'}">Partes de producción${nPend ? ` <span class="badge max">${nPend} por procesar</span>` : ''}</button>
+        <button type="button" class="chip-ped" data-sub="plan" aria-pressed="${subvista === 'plan'}">Plan y órdenes de producción</button>
         <button type="button" class="chip-ped" data-sub="estado" aria-pressed="${subvista === 'estado'}">Estado de pedidos (STATUS PEDIDOS)</button>
       </div>
       <div id="prodPartes" ${subvista === 'partes' ? '' : 'hidden'}></div>
+      <div id="prodPlan" ${subvista === 'plan' ? '' : 'hidden'}></div>
       <div id="prodEstado" ${subvista === 'estado' ? '' : 'hidden'}></div>`;
     container.onclick = (e) => {
       if (e.target.closest('[data-act="refrescar"]') && partesOpts && partesOpts.refrescar) { partesOpts.refrescar(); return; }
       const s = e.target.closest('[data-sub]');
       if (!s) return;
       subvista = s.dataset.sub;
-      container.querySelectorAll('[data-sub]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sub === subvista)));
-      container.querySelector('#prodPartes').hidden = subvista !== 'partes';
-      container.querySelector('#prodEstado').hidden = subvista !== 'estado';
+      mostrarSub();
+      if (subvista === 'plan' && partesOpts && partesOpts.alMostrarPlan) partesOpts.alMostrarPlan();
     };
+    // Plan y órdenes (pantalla de la socia, ver modulos.js): se monta aparte, con sus propios datos.
+    if (partesOpts && partesOpts.montarPlan) partesOpts.montarPlan(container.querySelector('#prodPlan'));
     if (typeof Partes !== 'undefined') Partes.mount(container.querySelector('#prodPartes'), partesRes, partesOpts || {});
     root = container.querySelector('#prodEstado');
     if (!res.ok) { root.innerHTML = bloqueError(res, true); return; }
@@ -116,10 +119,15 @@ const Produccion = (() => {
   // Abre la vista de partes (p. ej. desde un pedido: "Registrar parte de producción").
   function mostrarPartes() {
     subvista = 'partes';
+    mostrarSub();
+  }
+  function mostrarSub() {
     if (!contenedor) return;
-    contenedor.querySelectorAll('[data-sub]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sub === 'partes')));
-    contenedor.querySelector('#prodPartes').hidden = false;
-    contenedor.querySelector('#prodEstado').hidden = true;
+    contenedor.querySelectorAll('[data-sub]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sub === subvista)));
+    for (const [id, k] of [['#prodPartes', 'partes'], ['#prodPlan', 'plan'], ['#prodEstado', 'estado']]) {
+      const el = contenedor.querySelector(id);
+      if (el) el.hidden = subvista !== k;
+    }
   }
 
   return { mount, mostrarPartes };
