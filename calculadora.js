@@ -118,7 +118,7 @@ const Calculadora = (() => {
     const opciones = productosPlanos();
     cont.innerHTML = filasLam.map((f, idx) => {
       const anchoUtil = anchoDe(f);
-      const cantLam = anchoUtil > 0 ? Math.ceil((parseFloat(f.fondo) || 0) / anchoUtil) : 0;
+      const cantLam = anchoUtil > 0 ? CotizadorEngine.piezasEnteras((parseFloat(f.fondo) || 0) / anchoUtil) : 0;
       const m2 = (parseFloat(f.largoLam) || 0) * (parseFloat(f.fondo) || 0);
       const correas = parseFloat(f.correas) || 0;
       const tornillos = cantLam > 0 && correas > 0 ? cantLam * correas * params.clipsPorCruce : 0;
@@ -155,7 +155,7 @@ const Calculadora = (() => {
     const cont = root.querySelector('#flashLista');
     if (!cont) return;
     cont.innerHTML = filasFlash.map((f, idx) => {
-      const piezas = (parseFloat(f.longitud) || 0) > 0 ? Math.ceil((parseFloat(f.longitud) || 0) / params.largoUtilFlashing) : 0;
+      const piezas = (parseFloat(f.longitud) || 0) > 0 ? CotizadorEngine.piezasEnteras((parseFloat(f.longitud) || 0) / params.largoUtilFlashing) : 0;
       const tornillos = piezas * params.tornillosPorFlashing;
       return `<div class="partida-row" data-idx="${idx}">
         <div class="row2">

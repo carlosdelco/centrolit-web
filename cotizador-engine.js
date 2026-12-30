@@ -5,6 +5,9 @@
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.CotizadorEngine = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
+  // Redondeo hacia arriba para piezas enteras (12,7 → 13) sin sumar una de más cuando la división es exacta:
+  // 11.05 / 0.85 da 13.000000000000002 en coma flotante y Math.ceil devolvía 14.
+  const piezasEnteras = (x) => Math.max(0, Math.ceil(x - 1e-6));
   const n = (v) => {
     const x = parseFloat(v);
     return Number.isFinite(x) ? x : 0;
@@ -41,7 +44,7 @@
     const tornillosCantManual = it.tornillosCantManual;
     const tornillosCant = tornillosCantManual != null && tornillosCantManual !== ''
       ? Math.max(0, Math.round(n(tornillosCantManual)))
-      : Math.ceil(area * tornillosPorM2);
+      : piezasEnteras(area * tornillosPorM2);
     const tornilloPrecio = man ? n(man.tornillo) : p.tornillo[pago];
     const tornillosImporte = tornillosCant * tornilloPrecio;
 
@@ -58,7 +61,7 @@
       rematesImporte = detalle.reduce((a, d) => a + n(d.piezas) * n(d.precioUnit), 0);
       rematePrecio = piezasRemate > 0 ? rematesImporte / piezasRemate : 0;
     } else {
-      piezasRemate = rematesMl > 0 ? Math.ceil(rematesMl / piezaM) : 0;
+      piezasRemate = rematesMl > 0 ? piezasEnteras(rematesMl / piezaM) : 0;
       rematesMlFacturable = +(piezasRemate * piezaM).toFixed(6);
       rematePrecio = man ? n(man.remate) : p.remate[pago];
       rematesImporte = rematesMlFacturable * rematePrecio;
@@ -312,7 +315,7 @@
       const fondo = n(f.fondo);
       const anchoUtil = n(f.anchoUtil);
       const correas = n(f.correas);
-      const cantLam = anchoUtil > 0 ? Math.ceil(fondo / anchoUtil) : 0;
+      const cantLam = anchoUtil > 0 ? piezasEnteras(fondo / anchoUtil) : 0;
       const tornillos = cantLam > 0 && correas > 0 ? cantLam * correas * clipsPorCruce : 0;
       // Paneles (TP3/TP4/SP50/Maxipanel/R-97...) se cotizan por metro lineal; Standing Seam
       // (SSA/AASS...) por m² — confirmado por el equipo comercial (feedback Violeta, nov 2026):
@@ -351,7 +354,7 @@
     const tornillosPorPieza = n(opts && opts.tornillosPorPieza);
     const rows = (Array.isArray(filas) ? filas : []).map((f) => {
       const longitud = n(f.longitud);
-      const piezas = longitud > 0 ? Math.ceil(longitud / largoUtilPieza) : 0;
+      const piezas = longitud > 0 ? piezasEnteras(longitud / largoUtilPieza) : 0;
       return {
         nombre: f.nombre || '',
         longitud, piezas,
@@ -365,5 +368,5 @@
     };
   }
 
-  return { calcularOferta, precioM2Lista, semaforo, calcularLaminas, calcularFlashings };
+  return { calcularOferta, precioM2Lista, semaforo, piezasEnteras, calcularLaminas, calcularFlashings };
 });
