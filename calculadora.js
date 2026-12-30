@@ -42,6 +42,9 @@ const Calculadora = (() => {
     return p ? (p.ancho || 0) : 0;
   }
 
+  // Sin ancho en la lista de precios no se puede contar láminas: se dice, en vez de mostrar 0 sin más.
+  const AVISO_SIN_ANCHO = 'A este producto le falta el ancho en la lista de precios (columna "ancho_fisico" de la pestaña Productos): no se pueden calcular las láminas ni los tornillos.';
+
   function nuevaFilaLam() {
     const pv = productosPlanos()[0]?.value || '';
     return { id: 'l' + rnd(), nombre: '', pv, largoLam: 0, fondo: 0, correas: 0 };
@@ -126,6 +129,7 @@ const Calculadora = (() => {
           <div><label>Ancho útil de la lámina</label><input type="text" class="l-out-ancho" data-idx="${idx}" value="${anchoUtil ? fmt(anchoUtil) + ' m' : '—'}" disabled></div>
           <div><label>Cant. láminas (auto)</label><input type="text" class="l-out-cantlam" data-idx="${idx}" value="${cantLam}" disabled></div>
         </div>
+        <div class="hint warn l-sin-ancho" ${anchoUtil || !f.pv ? 'hidden' : ''}>${AVISO_SIN_ANCHO}</div>
         <div class="row2 l-medida-principal" data-panel="${esPanel ? '1' : '0'}">
           <div><label>${esPanel ? 'Metros lineales (auto)' : 'm² (auto)'}</label><input type="text" class="l-out-medida" data-idx="${idx}" value="${esPanel ? fmt(ml) + ' ml' : fmt(m2) + ' m²'}" disabled></div>
           <div><label>Correas</label><input type="number" class="l-correas" data-idx="${idx}" value="${f.correas || 0}" min="0" step="1"></div>
@@ -168,6 +172,7 @@ const Calculadora = (() => {
       if (!r) return;
       div.querySelector('.l-out-ancho').value = r.anchoUtil ? fmt(r.anchoUtil) + ' m' : '—';
       div.querySelector('.l-out-cantlam').value = r.cantLam;
+      div.querySelector('.l-sin-ancho').hidden = !!r.anchoUtil || !filasLam[idx].pv;
       div.querySelector('.l-medida-principal label').textContent = r.esPanel ? 'Metros lineales (auto)' : 'm² (auto)';
       div.querySelector('.l-out-medida').value = r.esPanel ? fmt(r.ml) + ' ml' : fmt(r.m2) + ' m²';
       div.querySelector('.l-out-secundaria').textContent = r.esPanel ? `(referencia: ${fmt(r.m2)} m² totales)` : 'Standing Seam se cotiza por m², no aplica metros lineales.';
@@ -191,10 +196,21 @@ const Calculadora = (() => {
     if (el) el.textContent = v;
   }
 
-  function mount(container, { precios, irACotizador }) {
+  function mount(container, { precios, irACotizador, refrescar }) {
     root = container;
     onEnviar = irACotizador;
     cat = precios && precios.ok ? Cotizador.construirCatalogo(precios.data) : { categorias: {}, flashings: [] };
+    // Sin lista de precios no hay tipos de lámina que elegir. Antes el desplegable salía vacío sin
+    // explicación (cuentas sin acceso al Sheet de precios); ahora se dice qué pasa y cómo resolverlo.
+    if (!productosPlanos().length) {
+      root.oninput = root.onchange = null;
+      root.onclick = (e) => { if (e.target.closest('[data-act="refrescar"]') && refrescar) refrescar(); };
+      root.innerHTML = bloqueError(precios && !precios.ok ? precios : { error: 'La lista de precios no tiene productos.' }, true);
+      return;
+    }
+    // Filas cuyo producto no existe en el catálogo actual (p. ej. se crearon antes de que cargaran los
+    // precios): el navegador enseña la primera opción, así que la fila debe usar esa misma.
+    filasLam.forEach((f) => { if (!productoPorValor(f.pv)) f.pv = productosPlanos()[0].value; });
     if (filasLam.length === 0) filasLam.push(nuevaFilaLam());
     if (filasFlash.length === 0 && cat.flashings.length) filasFlash.push(nuevaFilaFlash());
     pintar();

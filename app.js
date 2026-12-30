@@ -277,7 +277,7 @@ const WebApp = (() => {
   function montarModulos() {
     if (precios.ok) Cotizador.mount(views.cotizador, { precios, acceso, empresa, logoSrc: 'assets/logo.png', email: WebAuth.current()?.email, pedidosFileId: cfg.pedidosFileId, demo: cfg.demo, alEnviarOferta: ofertaEnviada });
     else views.cotizador.innerHTML = bloqueError(precios, true);
-    Calculadora.mount(views.calculadora, { precios, irACotizador: (datos) => { mostrar('cotizador'); Cotizador.aplicarCalculoExterno(datos); } });
+    Calculadora.mount(views.calculadora, { precios, refrescar, irACotizador: (datos) => { mostrar('cotizador'); Cotizador.aplicarCalculoExterno(datos); } });
     Ofertas.mount(views.ofertas, ofertas, opcionesOfertas());
     Pedidos.mount(views.pedidos, pedidos, opcionesPedidos());
     Clientes.mount(views.clientes, pedidos);
