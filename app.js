@@ -104,7 +104,7 @@ const WebApp = (() => {
     cfgLoad();
     try { empresa = await fetch('empresa.json').then((r) => r.json()); } catch { empresa = {}; }
     if (!cfg.demo && !(await WebAuth.restoreSilent())) return pantallaLogin();
-    await cargarTodo(false);
+    await cargarTodo(true);
     shell();
   }
 
@@ -370,7 +370,7 @@ const WebApp = (() => {
           toast('Guardado.');
         }
         if (!cfg.demo && !WebAuth.current()) return pantallaLogin();
-        await cargarTodo(false);
+        await cargarTodo(true);
         shell();
       } catch (err) {
         toast(err.message, 'error');

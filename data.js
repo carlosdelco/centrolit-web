@@ -103,8 +103,8 @@ const WebData = (() => {
       return { ok: true, data, fetchedAt: new Date().toISOString(), source: 'google' };
     } catch (e) {
       if (e.code === 'no_session') return { ok: false, code: 'no_session', error: e.message };
-      if (e.status === undefined && cached) {
-        // fetch sin red: usar caché con aviso
+      // Sin red, o Google saturado/caído (429/5xx): usar caché con aviso.
+      if (cached && (e.status === undefined || e.status === 429 || e.status >= 500)) {
         return { ok: true, data: cached.data, fetchedAt: cached.fetchedAt, fromCache: true, stale: true, source: 'google' };
       }
       if (e.status === 403 || e.status === 404) return { ok: false, code: 'sin_acceso', error: `Tu cuenta de Google no tiene acceso al fichero de ${NOMBRE_FICHERO[kind] || kind}.` };
