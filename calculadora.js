@@ -42,19 +42,29 @@ const Calculadora = (() => {
     return p ? (p.ancho || 0) : 0;
   }
 
-  // Sin ancho en la lista de precios no se puede contar láminas: se dice, en vez de mostrar 0 sin más.
-  const AVISO_SIN_ANCHO = 'A este producto le falta el ancho en la lista de precios (columna "ancho_fisico" de la pestaña Productos): no se pueden calcular las láminas ni los tornillos.';
+  // El ancho sale de la lista de precios, pero se puede escribir a mano (feedback real, dic 2026: en las
+  // Standing Seam venía vacío y el campo bloqueado, así que no había forma de calcular). Vacío = el de la lista.
+  function anchoDe(f) {
+    const manual = parseFloat(f.anchoManual);
+    return manual > 0 ? manual : anchoFisicoDe(f.pv);
+  }
+  function avisoAncho(f) {
+    const lista = anchoFisicoDe(f.pv);
+    if (!anchoDe(f)) return 'La lista de precios no trae el ancho de esta lámina: escríbelo aquí para calcular las láminas y los tornillos.';
+    if (!lista) return 'Ancho escrito a mano: la lista de precios no lo trae para esta lámina.';
+    return anchoDe(f) !== lista ? `Ancho cambiado a mano (en la lista de precios: ${fmt(lista)} m).` : '';
+  }
 
   function nuevaFilaLam() {
     const pv = productosPlanos()[0]?.value || '';
-    return { id: 'l' + rnd(), nombre: '', pv, largoLam: 0, fondo: 0, correas: 0 };
+    return { id: 'l' + rnd(), nombre: '', pv, largoLam: 0, fondo: 0, correas: 0, anchoManual: '' };
   }
   function nuevaFilaFlash() {
     return { id: 'f' + rnd(), nombre: '', fi: 0, longitud: 0 };
   }
 
   function calcularLam() {
-    const entrada = filasLam.map((f) => ({ ...f, anchoUtil: anchoFisicoDe(f.pv), anchoUtilPrecio: anchoUtilPrecioDe(f.pv) }));
+    const entrada = filasLam.map((f) => ({ ...f, anchoUtil: anchoDe(f), anchoUtilPrecio: anchoUtilPrecioDe(f.pv) }));
     return CotizadorEngine.calcularLaminas(entrada, { clipsPorCruce: params.clipsPorCruce });
   }
   function calcularFlash() {
@@ -68,7 +78,7 @@ const Calculadora = (() => {
     root.innerHTML = `<div class="narrow">
       <div class="card">
         <h2><span class="dot"></span>Láminas y correas</h2>
-        <div class="hint">Elige el tipo de lámina: su ancho útil decide la cantidad de láminas automáticamente (fórmula real confirmada por el equipo). Standing Seam calcula por m², Paneles por ml — ya viene del mismo catálogo del Cotizador.</div>
+        <div class="hint">Elige el tipo de lámina: su ancho útil decide la cantidad de láminas automáticamente (fórmula real confirmada por el equipo). El ancho se puede corregir a mano. Standing Seam calcula por m², Paneles por ml — ya viene del mismo catálogo del Cotizador.</div>
         <div id="lamLista"></div>
       </div>
       <div class="card">
@@ -107,7 +117,7 @@ const Calculadora = (() => {
     if (!cont) return;
     const opciones = productosPlanos();
     cont.innerHTML = filasLam.map((f, idx) => {
-      const anchoUtil = anchoFisicoDe(f.pv);
+      const anchoUtil = anchoDe(f);
       const cantLam = anchoUtil > 0 ? Math.ceil((parseFloat(f.fondo) || 0) / anchoUtil) : 0;
       const m2 = (parseFloat(f.largoLam) || 0) * (parseFloat(f.fondo) || 0);
       const correas = parseFloat(f.correas) || 0;
@@ -126,10 +136,10 @@ const Calculadora = (() => {
           <div><label>Fondo / ancho a cubrir (m)</label><input type="number" class="l-fondo" data-idx="${idx}" value="${f.fondo || 0}" min="0" step="0.01"></div>
         </div>
         <div class="row2">
-          <div><label>Ancho útil de la lámina</label><input type="text" class="l-out-ancho" data-idx="${idx}" value="${anchoUtil ? fmt(anchoUtil) + ' m' : '—'}" disabled></div>
+          <div><label>Ancho útil de la lámina (m)</label><input type="number" class="l-ancho" data-idx="${idx}" value="${anchoUtil || ''}" min="0" step="0.01" placeholder="Ej.: 0,45"></div>
           <div><label>Cant. láminas (auto)</label><input type="text" class="l-out-cantlam" data-idx="${idx}" value="${cantLam}" disabled></div>
         </div>
-        <div class="hint warn l-sin-ancho" ${anchoUtil || !f.pv ? 'hidden' : ''}>${AVISO_SIN_ANCHO}</div>
+        <div class="hint warn l-aviso-ancho" ${avisoAncho(f) ? '' : 'hidden'}>${avisoAncho(f)}</div>
         <div class="row2 l-medida-principal" data-panel="${esPanel ? '1' : '0'}">
           <div><label>${esPanel ? 'Metros lineales (auto)' : 'm² (auto)'}</label><input type="text" class="l-out-medida" data-idx="${idx}" value="${esPanel ? fmt(ml) + ' ml' : fmt(m2) + ' m²'}" disabled></div>
           <div><label>Correas</label><input type="number" class="l-correas" data-idx="${idx}" value="${f.correas || 0}" min="0" step="1"></div>
@@ -170,9 +180,10 @@ const Calculadora = (() => {
     root.querySelectorAll('#lamLista .partida-row').forEach((div, idx) => {
       const r = rl.filas[idx];
       if (!r) return;
-      div.querySelector('.l-out-ancho').value = r.anchoUtil ? fmt(r.anchoUtil) + ' m' : '—';
       div.querySelector('.l-out-cantlam').value = r.cantLam;
-      div.querySelector('.l-sin-ancho').hidden = !!r.anchoUtil || !filasLam[idx].pv;
+      const aviso = div.querySelector('.l-aviso-ancho');
+      aviso.textContent = avisoAncho(filasLam[idx]);
+      aviso.hidden = !aviso.textContent;
       div.querySelector('.l-medida-principal label').textContent = r.esPanel ? 'Metros lineales (auto)' : 'm² (auto)';
       div.querySelector('.l-out-medida').value = r.esPanel ? fmt(r.ml) + ' ml' : fmt(r.m2) + ' m²';
       div.querySelector('.l-out-secundaria').textContent = r.esPanel ? `(referencia: ${fmt(r.m2)} m² totales)` : 'Standing Seam se cotiza por m², no aplica metros lineales.';
@@ -233,12 +244,13 @@ const Calculadora = (() => {
       if (t.id === 'pLargoFlash') { params.largoUtilFlashing = parseFloat(t.value) || 0; actualizarAuto(); return; }
       if (t.id === 'pTornFlash') { params.tornillosPorFlashing = parseFloat(t.value) || 0; actualizarAuto(); return; }
       if (idx === undefined) return;
-      if (filasLam[idx] && (t.classList.contains('l-nombre') || t.classList.contains('l-largo') || t.classList.contains('l-fondo') || t.classList.contains('l-correas'))) {
+      if (filasLam[idx] && (t.classList.contains('l-nombre') || t.classList.contains('l-largo') || t.classList.contains('l-fondo') || t.classList.contains('l-correas') || t.classList.contains('l-ancho'))) {
         const f = filasLam[idx];
         if (t.classList.contains('l-nombre')) f.nombre = t.value;
         else if (t.classList.contains('l-largo')) f.largoLam = t.value;
         else if (t.classList.contains('l-fondo')) f.fondo = t.value;
         else if (t.classList.contains('l-correas')) f.correas = t.value;
+        else if (t.classList.contains('l-ancho')) f.anchoManual = t.value;
         actualizarAuto();
       } else if (filasFlash[idx] && (t.classList.contains('f-nombre') || t.classList.contains('f-longitud'))) {
         const f = filasFlash[idx];
@@ -252,7 +264,14 @@ const Calculadora = (() => {
       const t = e.target;
       const idx = t.dataset.idx;
       if (idx === undefined) return;
-      if (t.classList.contains('l-producto') && filasLam[idx]) { filasLam[idx].pv = t.value; actualizarAuto(); }
+      if (t.classList.contains('l-producto') && filasLam[idx]) {
+        // Otra lámina, otro ancho: se vuelve al de la lista (o vacío para escribirlo).
+        const f = filasLam[idx];
+        f.pv = t.value;
+        f.anchoManual = '';
+        t.closest('.partida-row').querySelector('.l-ancho').value = anchoFisicoDe(f.pv) || '';
+        actualizarAuto();
+      } else if (t.classList.contains('l-ancho') && filasLam[idx] && !(parseFloat(t.value) > 0)) t.value = anchoFisicoDe(filasLam[idx].pv) || '';
       else if (t.classList.contains('f-tipo') && filasFlash[idx]) { filasFlash[idx].fi = +t.value; actualizarAuto(); }
     };
 
